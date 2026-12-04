@@ -74,6 +74,7 @@ function startStars(canvas) {
 // Answering shows what Gideon would say back. Nothing is sent.
 function setUpCard() {
   const card = document.getElementById("needs-you");
+  if (!card) return;
   const done = card.querySelector(".done");
   card.querySelectorAll(".opts button").forEach((b) =>
     b.addEventListener("click", () => {
@@ -89,9 +90,24 @@ function setUpCard() {
 const ANSWERS = {
   "What is Gideon?": "Gideon is a chief of staff that lives on your iPhone and your Mac. You hand it work, it keeps track, gets it done and tells you when it needs you.",
   "How do I get it?": "It isn't out yet. The download buttons at the top say Coming soon until it is.",
-  "Is my data private?": "There's no privacy page yet, so I won't guess. Nothing you do on this page is sent anywhere.",
-  "How much is it?": "Plans and pricing aren't set yet.",
+  "Is my data private?": "A privacy page is coming before launch, so I won't guess at the details. In the app, a chat switched to Local stays on your phone. Nothing you do on this site is sent anywhere.",
+  "How much is it?": "There are three plans: Free, Plus and Pro. Prices aren't final yet; the Plans page has the details.",
+  "Do I need a Mac?": "For work on your projects, yes: the Mac is where Gideon builds and tests things. On an iPhone alone you can chat with Gideon.",
 };
+
+// ---------- Plans: "I'd pick this" ----------
+// Only says thanks on the page. Nothing is sent or saved.
+function setUpPlans() {
+  document.querySelectorAll(".plan").forEach((plan) => {
+    const pick = plan.querySelector(".pick");
+    const picked = plan.querySelector(".picked");
+    pick.addEventListener("click", () => {
+      plan.classList.add("chosen");
+      picked.textContent = "Thanks. This is a preview, so nothing was sent.";
+      picked.focus();
+    });
+  });
+}
 
 function addChat() {
   const wrap = document.createElement("div");
@@ -143,5 +159,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".apple").forEach((el) => (el.outerHTML = APPLE));
   document.querySelectorAll("canvas.stars").forEach(startStars);
   setUpCard();
+  setUpPlans();
   addChat();
 });

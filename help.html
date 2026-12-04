@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help · Gideon</title>
+<meta name="description" content="Answers about Gideon: getting started, iPhone and Mac, memory, privacy and plans.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/icon-light.png">
+<link rel="apple-touch-icon" href="assets/icon-light.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page sub">
+  <section class="night" aria-label="Help">
+    <canvas class="stars" aria-hidden="true"></canvas>
+    <header class="top">
+      <a class="brand" href="./"><img src="assets/icon-dark.png" alt="" width="30" height="30">Gideon</a>
+      <nav class="nav" aria-label="Site">
+        <a href="how-it-works.html">How it works</a>
+        <a href="examples.html">Examples</a>
+        <a href="plans.html">Plans</a>
+        <a href="help.html" aria-current="page">Help</a>
+      </nav>
+    </header>
+    <div class="intro">
+      <div class="eyebrow">Help</div>
+      <h1 class="title">How can<br>I help?</h1>
+      <p>Answers to the questions people ask most. You can also ask Gideon in the chat, or talk to a person.</p>
+    </div>
+    <div class="night-foot">
+      <span class="made-by"><img src="assets/icon-dark.png" alt="" width="18" height="18">Built and run by Gideon</span>
+    </div>
+  </section>
+
+  <main class="day">
+    <div class="orb small" aria-hidden="true">
+      <picture>
+        <source type="image/avif" srcset="assets/orb-500.avif 500w, assets/orb-800.avif 800w, assets/orb-1200.avif 1200w" sizes="(max-width: 960px) 240px, 400px">
+        <source type="image/webp" srcset="assets/orb-500.webp 500w, assets/orb-800.webp 800w, assets/orb-1200.webp 1200w" sizes="(max-width: 960px) 240px, 400px">
+        <img src="assets/orb-800.png" alt="" width="800" height="800" decoding="async">
+      </picture>
+    </div>
+    <div class="content">
+      <div class="faqs">
+        <details class="card faq">
+          <summary>How do I get Gideon?</summary>
+          <p>It isn't out yet. It's coming for iPhone and Mac, and the download buttons will appear here when it's ready.</p>
+        </details>
+        <details class="card faq">
+          <summary>Do I need a Mac?</summary>
+          <p>For work on your projects, yes: the Mac is where Gideon builds and tests things, and the iPhone is where you follow along and answer what it asks. On an iPhone alone you can chat with Gideon.</p>
+        </details>
+        <details class="card faq">
+          <summary>Does it work on Android or Windows?</summary>
+          <p>No. Gideon is made for iPhone and Mac.</p>
+        </details>
+        <details class="card faq">
+          <summary>How do I get started?</summary>
+          <p>Gideon starts the conversation. The first time you open the iPhone app with your account, it asks what to call you and what you're working on, makes your first project and offers to start on it or help with a roadmap. Then it walks you through connecting a Mac, a stronger AI model and your accounts. You can skip any of it for now.</p>
+        </details>
+        <details class="card faq">
+          <summary>Which AI models does it use?</summary>
+          <p>It isn't one model. Each project runs on the one picked for it: Claude Code, Codex, or a model running on the Mac itself. On the iPhone, Gideon can chat using a model that runs on the phone. They all speak as Gideon and share one memory.</p>
+        </details>
+        <details class="card faq">
+          <summary>What does it remember, and can I make it forget?</summary>
+          <p>How you like things done, the people and projects involved, decisions you've made and what it did recently. Gideon's page in the app lists everything it remembers, and you can make it forget anything there.</p>
+        </details>
+        <details class="card faq">
+          <summary>Can I keep a chat on my phone only?</summary>
+          <p>Yes. Switch the chat to Local, marked with a lock. Only the model on your phone answers, the chat stays on the phone, and it works with no connection.</p>
+        </details>
+        <details class="card faq">
+          <summary>Is it safe to let it work on its own?</summary>
+          <p>Each task runs in a separate copy and comes back to you for review, and nothing is merged until you say so. The AI models it sends to work get only the tools Gideon grants them, and only for a day. They never hold Gideon's own sign-in, which stays locked in your Mac's Keychain.</p>
+        </details>
+        <details class="card faq">
+          <summary>Will it send me notifications?</summary>
+          <p>On the iPhone, when something new needs you, even with the app closed, and when a reply you left partway through is done. It asks before turning them on.</p>
+        </details>
+        <details class="card faq">
+          <summary>What if a model says it can't do something?</summary>
+          <p>Gideon tells you which model and why, and offers the one best suited to it in a single tap. A model saying no never moves your work on its own.</p>
+        </details>
+        <details class="card faq">
+          <summary>What does it connect to?</summary>
+          <p>Google Calendar, Google Drive, GitHub and Slack, plus the AI tools you already use: Claude Code, Codex, or a model on your Mac. Anything it sends on Slack says it's from Gideon.</p>
+        </details>
+        <details class="card faq">
+          <summary>How much will it cost?</summary>
+          <p>See <a href="plans.html">Plans</a>. Use on your own devices is unlimited on every plan; prices aren't final yet.</p>
+        </details>
+      </div>
+      <div class="card human-card">
+        <div>
+          <div class="eyebrow plain">Still stuck?</div>
+          <p>A real person will help. This opens when Gideon launches.</p>
+        </div>
+        <a class="human" aria-disabled="true">Talk to a human</a>
+      </div>
+    </div>
+    <div class="day-foot">
+      <span class="made-by phone-only"><img src="assets/icon-light.png" alt="" width="18" height="18">Built and run by Gideon</span>
+      <!-- Goes nowhere yet and sends nothing. -->
+      <a class="human" aria-disabled="true">Talk to a human</a>
+    </div>
+  </main>
+</div>
+<script src="site.js"></script>
+<script src="orb.js"></script>
+</body>
+</html>

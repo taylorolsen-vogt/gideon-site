@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examples · Gideon</title>
+<meta name="description" content="Things people hand to Gideon, from websites and apps to calendars and research.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/icon-light.png">
+<link rel="apple-touch-icon" href="assets/icon-light.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page sub">
+  <section class="night" aria-label="Examples">
+    <canvas class="stars" aria-hidden="true"></canvas>
+    <header class="top">
+      <a class="brand" href="./"><img src="assets/icon-dark.png" alt="" width="30" height="30">Gideon</a>
+      <nav class="nav" aria-label="Site">
+        <a href="how-it-works.html">How it works</a>
+        <a href="examples.html" aria-current="page">Examples</a>
+        <a href="plans.html">Plans</a>
+        <a href="help.html">Help</a>
+      </nav>
+    </header>
+    <div class="intro">
+      <div class="eyebrow">Examples</div>
+      <h1 class="title">What would you<br>hand it?</h1>
+      <p>A few things Gideon does today. On a typical day it finishes about a dozen tasks like these.</p>
+    </div>
+    <div class="night-foot">
+      <span class="made-by"><img src="assets/icon-dark.png" alt="" width="18" height="18">Built and run by Gideon</span>
+    </div>
+  </section>
+
+  <main class="day">
+    <div class="orb small" aria-hidden="true">
+      <picture>
+        <source type="image/avif" srcset="assets/orb-500.avif 500w, assets/orb-800.avif 800w, assets/orb-1200.avif 1200w" sizes="(max-width: 960px) 240px, 400px">
+        <source type="image/webp" srcset="assets/orb-500.webp 500w, assets/orb-800.webp 800w, assets/orb-1200.webp 1200w" sizes="(max-width: 960px) 240px, 400px">
+        <img src="assets/orb-800.png" alt="" width="800" height="800" decoding="async">
+      </picture>
+    </div>
+    <div class="content">
+      <div class="examples">
+        <div class="card example">
+          <div class="quote">“Keep my website up to date”</div>
+          <p>Give it a list of changes or a roadmap. Gideon makes each change in a separate copy, opens the page in a browser to check it, and shows you a screenshot. It goes live only after you approve it.</p>
+        </div>
+        <div class="card example">
+          <div class="quote">“Work through my list of fixes”</div>
+          <p>Point it at your task list. It takes the fixes one at a time, tests each one, and hands it back for review. If a fix needs a decision, it asks you instead of guessing.</p>
+        </div>
+        <div class="card example">
+          <div class="quote">“Build a first version of my app idea”</div>
+          <p>Describe what you want. Gideon sets the project up, drafts a goal and a roadmap for you to approve, then builds it step by step. Try it puts an iPhone app on your phone before you keep it.</p>
+        </div>
+        <div class="card example">
+          <div class="quote">“Gather data for my project”</div>
+          <p>Ask it to find a public dataset and add it, with sources. It checks the numbers, and a second model looks the work over before you see it.</p>
+        </div>
+        <div class="card example">
+          <div class="quote">“What's on my calendar this week?”</div>
+          <p>Connect Google Calendar and Drive, and Gideon can read your schedule, find a document or add an event when you ask.</p>
+        </div>
+        <div class="card example">
+          <div class="quote">“Keep my answers short”</div>
+          <p>Tell it once. Gideon remembers how you like things done, and every model it uses follows it from then on.</p>
+        </div>
+      </div>
+
+      <h2 class="section">Coming later</h2>
+      <div class="examples">
+        <div class="card example later">
+          <div class="quote">“Order my groceries”</div>
+          <p>With your approval for the list, the cost and the store before anything is bought.</p>
+        </div>
+        <div class="card example later">
+          <div class="quote">“Plan my trip”</div>
+          <p>Flights, places to stay and a day-by-day plan, waiting for your yes.</p>
+        </div>
+      </div>
+    </div>
+    <div class="day-foot">
+      <span class="made-by phone-only"><img src="assets/icon-light.png" alt="" width="18" height="18">Built and run by Gideon</span>
+      <!-- Goes nowhere yet and sends nothing. -->
+      <a class="human" aria-disabled="true">Talk to a human</a>
+    </div>
+  </main>
+</div>
+<script src="site.js"></script>
+<script src="orb.js"></script>
+</body>
+</html>
