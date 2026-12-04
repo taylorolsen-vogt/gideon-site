@@ -1,0 +1,268 @@
+/* Gideon's home page. Colors follow the apps (Gideon/Theme/AppTheme.swift and OrbView.swift).
+   Every color lives in :root; the rest of the file only uses these variables. */
+
+:root {
+  /* One white: the app's light page, and white cards on it. */
+  --page: #f8f8fa;                       /* AppTheme.background (0.972, 0.972, 0.982) */
+  --card: #ffffff;                       /* AppTheme.surface */
+  --card-line: rgba(0, 0, 0, 0.06);      /* AppTheme.pillStroke */
+  --card-shadow: 0 8px 36px rgba(0, 0, 0, 0.055), 0 1px 0 rgba(0, 0, 0, 0.035); /* AppTheme.cardShadow + cardDropLine */
+  --subtle: rgba(18, 20, 25, 0.06);      /* AppTheme.subtleFill */
+  --divider: rgba(0, 0, 0, 0.08);        /* AppTheme.divider */
+
+  /* Night side. */
+  --night: #000000;
+  --white-2: rgba(255, 255, 255, 0.66);
+  --white-3: rgba(255, 255, 255, 0.5);       /* about 5:1 on black */
+  --night-line: rgba(255, 255, 255, 0.22);
+  --night-fill: rgba(255, 255, 255, 0.06);
+
+  /* Text and solid blocks. */
+  --ink: #121419;                        /* AppTheme.textPrimary */
+  --ink-2: rgba(18, 20, 25, 0.7);
+  --ink-3: rgba(18, 20, 25, 0.6);        /* about 4.7:1 on white: the lightest gray used for text */
+  --ink-block: #1a1c21;                  /* AppTheme.ink: primary buttons */
+  --on-ink: var(--card);
+
+  /* Gideon's hue: the orb's blue-to-purple ring. */
+  --glow-blue: rgb(168, 224, 255);       /* OrbView (0.66, 0.88, 1.0) */
+  --glow-purple: rgb(199, 158, 250);     /* OrbView (0.78, 0.62, 0.98) */
+  --glow-cyan: rgb(143, 230, 255);       /* OrbView (0.56, 0.90, 1.0) */
+  --glow-blue-soft: rgba(168, 224, 255, 0.28);
+  --glow-purple-soft: rgba(199, 158, 250, 0.24);
+  --glow-purple-faint: rgba(199, 158, 250, 0.08); /* the wide glow on the white side: only a hint of purple */
+  --sheen: rgba(255, 255, 255, 0.68);
+  --sheen-soft: rgba(255, 255, 255, 0.47);
+
+  --green: #33c775;                      /* AppTheme.statusGreen */
+  --green-soft: rgba(51, 199, 117, 0.18);
+  --orange: #eb9433;                     /* AppTheme.statusOrange */
+  --shadow-strong: 0 24px 60px rgba(0, 0, 0, 0.18);
+  --shadow-chat: 0 12px 30px rgba(0, 0, 0, 0.22);
+
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--page);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--glow-purple-soft); }
+:focus-visible { outline: 2px solid var(--glow-purple); outline-offset: 3px; }
+
+.eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 2.4px; text-transform: uppercase; }
+.title { font-weight: 300; letter-spacing: 1.5px; text-transform: uppercase; line-height: 1.04; margin: 0; }
+
+/* ---------- Layout: night on the left, day on the right ---------- */
+.page { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+.night, .day { position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 32px 56px 40px; }
+.night { background: var(--night); color: var(--card); }
+.day { background: var(--page); }
+
+.stars { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.top { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
+.nav { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 14px; font-weight: 500; color: var(--white-3); }
+.nav a:last-child { color: var(--white-2); cursor: pointer; }
+.brand { position: relative; display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; }
+.brand img { width: 30px; height: 30px; border-radius: 8px; }
+
+.hero { position: relative; margin: auto 0; max-width: 600px; }
+.hero .eyebrow { color: var(--white-3); margin-bottom: 22px; }
+.hero h1 { font-size: clamp(36px, 3.7vw, 56px); }
+.hero p { font-size: 18px; line-height: 1.55; color: var(--white-2); margin: 24px 0 36px; max-width: 440px; }
+.ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.night-foot { position: relative; display: flex; align-items: center; color: var(--white-3); }
+
+/* ---------- Download buttons (not out yet) ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 52px; padding: 0 22px; border-radius: 999px; border: 0;
+  font: 600 15px var(--font); letter-spacing: 0.2px; text-align: left;
+  white-space: nowrap; cursor: default;
+}
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn small { display: block; font-size: 10px; font-weight: 500; letter-spacing: 1.6px; text-transform: uppercase; opacity: 0.6; line-height: 1; margin-bottom: 2px; }
+.btn span { line-height: 1.1; }
+.btn-white { background: var(--card); color: var(--ink); }
+.btn-ghost-dark { color: var(--card); border: 1px solid var(--night-line); background: var(--night-fill); }
+
+/* Coming soon: a quiet tag with Gideon's blue-to-purple. */
+.soon {
+  display: inline-flex; align-items: center; gap: 9px; margin-top: 18px;
+  padding: 6px 13px 6px 10px; border-radius: 999px;
+  font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--white-2);
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--night), var(--night)) padding-box,
+    linear-gradient(120deg, var(--glow-blue-soft), var(--glow-purple-soft)) border-box;
+}
+.soon-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--glow-blue), var(--glow-purple));
+  box-shadow: 0 0 10px var(--glow-purple-soft);
+}
+
+/* ---------- The orb: large, mostly off the top-right corner ---------- */
+/* The image is 1600px across. Its drawn size times the screen's pixel density stays at or under that:
+   680px at 2x is 1360, 520px at 3x is 1560, 300px on a 3x phone is 900. */
+.orb {
+  --size: min(680px, 50vw);
+  position: absolute; z-index: 0; pointer-events: none;
+  width: var(--size); aspect-ratio: 1;
+  top: calc(var(--size) * -0.33); right: calc(var(--size) * -0.3);
+}
+@media (min-resolution: 2.5dppx) { .orb { --size: min(520px, 50vw); } }
+.orb picture { position: absolute; inset: 0; display: block; }
+.orb img, .orb .orb-live {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  filter: saturate(0.52) contrast(0.94) brightness(1.06);
+}
+/* Once the moving orb (orb.js) has drawn its first frame, the still picture underneath hides. */
+.orb.live img { visibility: hidden; }
+/* Rim sheen and the app's chromatic ring, sitting just on the bubble's edge (the bubble is ~92% of the image). */
+.orb::before, .orb::after {
+  content: ""; position: absolute; inset: 3.6%; border-radius: 50%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.orb::before {
+  padding: max(1.4px, 0.45%);
+  background: linear-gradient(135deg, var(--sheen), var(--glow-blue), var(--glow-purple), var(--sheen));
+  opacity: 0.36;
+}
+.orb::after {
+  inset: 2.6%; padding: max(2px, 1.1%);
+  background: conic-gradient(from var(--ring-turn, 0deg), var(--glow-blue), var(--glow-purple), var(--glow-cyan), var(--glow-purple), var(--glow-blue));
+  opacity: 0.15; filter: blur(6px);
+  animation: ring-turn 40s linear infinite;
+}
+/* A soft blue-purple halo behind the bubble. */
+.orb picture::before {
+  content: ""; position: absolute; inset: 8%; border-radius: 50%;
+  box-shadow: 0 0 80px 10px var(--glow-blue-soft), 0 0 160px 30px var(--glow-purple-faint);
+  opacity: 0.4;
+}
+@property --ring-turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes ring-turn { to { --ring-turn: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .orb::after { animation: none; } }
+
+/* ---------- Day side ---------- */
+
+.stage { position: relative; z-index: 1; margin: auto; width: min(420px, calc(100% - 150px)); padding-top: 150px; }
+.cards { display: grid; gap: 14px; }
+.card {
+  background: var(--card); border: 1px solid var(--card-line); border-radius: 26px; padding: 20px 22px;
+  box-shadow: var(--card-shadow);
+}
+.card .eyebrow { color: var(--ink-3); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.card .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); }
+.card .ask { font-size: 17px; line-height: 1.45; color: var(--ink); }
+.card .opts { display: flex; gap: 8px; margin-top: 14px; }
+.card .opts button { font: 600 14px var(--font); padding: 9px 18px; border-radius: 999px; cursor: pointer; background: var(--ink-block); color: var(--on-ink); border: 0; }
+.card .opts button + button { background: var(--subtle); color: var(--ink); }
+.card .done { display: none; outline: none; font-size: 14px; color: var(--ink-2); margin-top: 14px; align-items: center; gap: 8px; }
+.card .done::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+.card .done small { display: block; font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+.card.answered .opts { display: none; }
+.card.answered .done { display: flex; }
+.card.answered .eyebrow::before { background: var(--green); }
+/* One Demo tag for the whole preview: the statuses and the question are all samples. */
+.demo-tag { margin-left: auto; align-self: center; font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: var(--subtle); color: var(--ink-3); }
+
+.status { display: flex; gap: 10px; flex-wrap: wrap; }
+.status.top { margin-left: 18px; align-items: center; }
+.pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px;
+  font-size: 13px; font-weight: 500; color: var(--ink-2);
+  background: var(--card); border: 1px solid var(--card-line); box-shadow: var(--card-shadow);
+}
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
+
+.how { margin-top: 34px; padding-left: 4px; }
+.how .eyebrow { color: var(--ink-3); margin-bottom: 6px; }
+.how .line { font-size: 15px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--ink); }
+.how .line span {
+  margin-left: 6px; font-weight: 400;
+  background: linear-gradient(90deg, var(--glow-blue), var(--glow-purple));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+.day-foot { position: relative; z-index: 1; display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--ink-2); }
+.human { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 600; }
+.human::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+
+.made-by { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 500; letter-spacing: 1.6px; text-transform: uppercase; }
+.made-by img { width: 18px; height: 18px; border-radius: 5px; }
+.day .made-by { color: var(--ink-3); }
+.phone-only { display: none !important; }
+
+/* ---------- Help chat ---------- */
+.chat { position: fixed; right: 24px; bottom: 24px; z-index: 50; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.chat-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 52px; padding: 0 20px 0 16px; border-radius: 999px;
+  background: var(--ink-block); color: var(--on-ink); border: 1px solid var(--night-line);
+  font: 600 14px var(--font); cursor: pointer;
+  box-shadow: var(--shadow-chat), 0 0 0 4px var(--glow-purple-soft);
+}
+.chat-btn svg { width: 20px; height: 20px; }
+.chat-panel {
+  width: min(340px, calc(100vw - 32px)); display: none;
+  background: var(--card); border: 1px solid var(--card-line); border-radius: 26px;
+  box-shadow: var(--shadow-strong); padding: 18px; color: var(--ink);
+}
+.chat.open .chat-panel { display: flex; flex-direction: column; max-height: calc(100vh - 120px); max-height: calc(100dvh - 120px); }
+.chat-panel .log { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.chat-panel .chips, .chat-panel .chat-foot, .chat-panel .eyebrow { flex: none; }
+.chat-panel .eyebrow { color: var(--ink-3); margin-bottom: 10px; }
+.bubble { background: var(--subtle); border-radius: 20px 20px 20px 6px; padding: 10px 14px; font-size: 14px; line-height: 1.4; margin-bottom: 8px; }
+.bubble.me { background: var(--ink-block); color: var(--on-ink); border-radius: 20px 20px 6px 20px; margin-left: 40px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+.chips button { font: 500 12.5px var(--font); color: var(--ink); background: var(--card); border: 1px solid var(--divider); border-radius: 999px; padding: 6px 11px; cursor: pointer; }
+.chat-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--ink-3); border-top: 1px solid var(--card-line); padding-top: 10px; }
+.chat-foot a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+
+/* ---------- Narrower desktops: less side room, so the preview takes the column's full width ---------- */
+@media (max-width: 1180px) {
+  .night, .day { padding-left: 36px; padding-right: 36px; }
+  .nav { column-gap: 20px; }
+  .stage { width: min(420px, 100%); }
+}
+
+/* ---------- Tablets and phones: night on top, day below ---------- */
+/* Two columns need about 960px; below that each half is too narrow for the header and the preview. */
+@media (max-width: 960px) {
+  .page { grid-template-columns: 1fr; min-height: 0; }
+  .night { padding: 22px 22px 44px; }
+  .day { padding: 24px 22px 96px; }
+  .hero { margin: 48px 0 0; }
+  .night-foot { display: none; }
+
+  .orb { --size: 300px; top: -96px; right: -92px; }
+  .stage { width: auto; max-width: 460px; margin: 0; padding-top: 150px; }
+  .status.top { margin-left: 0; }
+
+  .phone-only { display: inline-flex !important; }
+  .day-foot { margin-top: 34px; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 760px) {
+  .nav { display: none; }
+  .hero h1 { font-size: 30px; }
+  .hero p { font-size: 16px; margin: 18px 0 26px; }
+  .btn { height: 48px; padding: 0 18px; font-size: 14px; }
+  .card .ask { font-size: 16px; }
+
+  .chat { right: 16px; bottom: 16px; }
+  .chat.open .chat-panel { max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); }
+  .chat-btn { width: 48px; height: 48px; padding: 0; justify-content: center; }
+  .chat-btn .label { display: none; }
+}
