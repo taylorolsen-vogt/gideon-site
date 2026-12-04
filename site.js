@@ -3,7 +3,7 @@
 
 // ---------- Starfield (like the app's StarfieldView) ----------
 // Stars glimmer in for about two seconds, then reappear somewhere else much later.
-// A faint fixed layer underneath keeps the black side reading as a night sky.
+// A faint layer underneath keeps the black side reading as a night sky; those stars twinkle slowly in place.
 function seeded(seed) {
   let s = BigInt.asUintN(64, BigInt(seed));
   return () => {
@@ -31,6 +31,8 @@ function startStars(canvas) {
     const rnd = seeded(7);
     fixed = Array.from({ length: Math.round(count * 1.4) }, () => ({
       x: rnd() * w, y: rnd() * h, r: 0.4 + rnd() * 0.7, a: 0.08 + rnd() * 0.22,
+      // Every faint star twinkles too: slowly, each at its own pace, never fully out.
+      phase: rnd() * Math.PI * 2, speed: (Math.PI * 2) / (5 + rnd() * 9), depth: 0.35 + rnd() * 0.35,
     }));
     if (still) draw(0);
   }
@@ -39,7 +41,8 @@ function startStars(canvas) {
     const now = ms / 1000 + 1000;
     ctx.clearRect(0, 0, w, h);
     for (const s of fixed) {
-      ctx.fillStyle = `rgba(255,255,255,${s.a})`;
+      const twinkle = still ? 1 : 1 - s.depth * (0.5 + 0.5 * Math.sin(now * s.speed + s.phase));
+      ctx.fillStyle = `rgba(255,255,255,${s.a * twinkle})`;
       ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
     }
     if (still) return;
