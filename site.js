@@ -95,6 +95,25 @@ const ANSWERS = {
   "Do I need a Mac?": "No. On your iPhone alone you can chat, make projects and work on them. You only need a Mac for work that needs one, like building apps on it.",
 };
 
+// ---------- Plans: the savings example ----------
+// Tasks kept x hours each x hourly rate, minus the Business plan. Runs on the page only.
+function setUpSavings() {
+  const box = document.getElementById("savings");
+  if (!box) return;
+  const tasks = Number(document.getElementById("s-tasks").textContent);
+  const hours = document.getElementById("s-hours");
+  const rate = document.getElementById("s-rate");
+  const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
+  function update() {
+    const value = tasks * Math.max(0, Number(hours.value) || 0) * Math.max(0, Number(rate.value) || 0);
+    document.getElementById("s-value").textContent = money(value);
+    document.getElementById("s-saved").textContent = value > 999 ? money(value - 999) : "$0";
+  }
+  hours.addEventListener("input", update);
+  rate.addEventListener("input", update);
+  update();
+}
+
 // ---------- Plans: "I'd pick this" ----------
 // Only says thanks on the page. Nothing is sent or saved.
 function setUpPlans() {
@@ -118,7 +137,7 @@ function addChat() {
       <div class="eyebrow">Help</div>
       <div class="log" role="log" aria-live="polite"><div class="bubble">Hi, I'm Gideon. What can I help with?</div></div>
       <div class="chips">${Object.keys(ANSWERS).map((q) => `<button type="button">${q}</button>`).join("")}</div>
-      <div class="chat-foot"><span>Sample answers</span><a aria-disabled="true">Talk to a human</a></div>
+      <div class="chat-foot"><span>Sample answers</span><a href="support.html">Talk to a human</a></div>
     </div>
     <button class="chat-btn" type="button" aria-label="Help chat" aria-expanded="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>
@@ -160,5 +179,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("canvas.stars").forEach(startStars);
   setUpCard();
   setUpPlans();
+  setUpSavings();
   addChat();
 });

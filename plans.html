@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plans · Gideon</title>
-<meta name="description" content="Gideon's plans: Pro, to run it yourself, and Business, run with us. Coming soon.">
+<meta name="description" content="Gideon does the work you'd otherwise pay someone for, and shows you what it saved. Pro to run it yourself, Business to run it with us.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="assets/icon-light.png">
 <link rel="apple-touch-icon" href="assets/icon-light.png">
@@ -26,7 +26,7 @@
     <div class="intro">
       <div class="eyebrow">Plans</div>
       <h1 class="title">Pick what<br>fits.</h1>
-      <p>Run Gideon yourself with Pro, or have us set it up and run it with you for your company with Business. Either way, you plug in the AI you already use.</p>
+      <p>Run Gideon yourself with Pro, or with our team on Business. Either way it does work you'd otherwise pay someone for, and shows you what that saved.</p>
       <div class="soon"><i class="soon-dot" aria-hidden="true"></i>Coming soon</div>
     </div>
     <div class="night-foot">
@@ -43,17 +43,18 @@
       </picture>
     </div>
     <div class="content">
-      <div class="note"><span class="tag-soon">Coming soon</span> Prices and limits aren't final yet.</div>
+      <div class="note"><span class="tag-soon">Coming soon</span> Prices aren't final yet.</div>
       <div class="plans two">
         <div class="card plan">
           <div class="plan-name">Pro</div>
-          <div class="price">Monthly<small>Price coming soon</small></div>
+          <div class="price">Soon<small>a month · price set after the beta</small></div>
+          <p class="plan-for">For anyone who runs Gideon themselves.</p>
           <ul>
-            <li>For anyone who runs Gideon themselves</li>
             <li>Plug in your own AI</li>
-            <li>Your projects, tasks and memory on your iPhone and Mac</li>
+            <li>Projects, tasks and one memory on your iPhone and Mac</li>
             <li>Work that keeps going while you're away</li>
             <li>Your calendar, files and other accounts</li>
+            <li>Your own savings report</li>
           </ul>
           <button class="pick" type="button" data-thanks="Thanks. This is a preview, so nothing was sent.">I'd pick this</button>
           <div class="picked" tabindex="-1" role="status" aria-live="polite"></div>
@@ -61,27 +62,47 @@
         <div class="card plan featured">
           <div class="plan-name">Business</div>
           <div class="price">$999<small>a month · limited spots</small></div>
+          <p class="plan-for">For a company that wants it set up and run with us.</p>
           <ul>
-            <li>Gideon set up and run with you, for your company</li>
-            <li>We connect your accounts and get it working</li>
+            <li>Plug in your own AI</li>
+            <li>We set it up and connect your accounts</li>
             <li>We check anything risky before it reaches your customers</li>
-            <li>A monthly report: what got done, and what it would have cost to pay someone</li>
             <li>Real help from our team, with a set response time</li>
+            <li>A monthly savings report we go over with you</li>
           </ul>
           <button class="pick" type="button" data-thanks="Thanks. Spots open when Gideon launches; this preview sent nothing.">Ask about a spot</button>
           <div class="picked" tabindex="-1" role="status" aria-live="polite"></div>
         </div>
       </div>
+      <div class="card savings" id="savings">
+        <div class="eyebrow plain">What it saved</div>
+        <p class="savings-lead">Gideon counts every task it finished and you kept. You set how long each would have taken a person and what their time costs. It does the math.</p>
+        <div class="calc">
+          <div class="calc-row"><span>Tasks finished and kept</span><b id="s-tasks">83</b></div>
+          <label class="calc-row"><span>Hours a person would take for each</span><input id="s-hours" type="number" min="0.25" max="20" step="0.25" value="1" inputmode="decimal"></label>
+          <label class="calc-row"><span>What an hour of their time costs</span><span class="money"><i>$</i><input id="s-rate" type="number" min="10" max="500" step="5" value="75" inputmode="numeric"></span></label>
+          <div class="calc-row total"><span>Work done for you</span><b id="s-value">$6,225</b></div>
+          <div class="calc-row"><span>The Business plan</span><b>$999</b></div>
+          <div class="calc-row saved"><span>Saved</span><b id="s-saved">$5,226</b></div>
+        </div>
+        <p class="calc-note">Example from Gideon's own work, Nov 12 to Dec 4: 121 tasks finished, 83 kept. Your report uses your own tasks and your own numbers.</p>
+      </div>
+
       <div class="card fine">
         <div class="eyebrow plain">Bring your own AI</div>
         <p>Gideon works with the AI accounts you already have: Claude Code, Codex, or a model that runs on your Mac. You pay them directly for what you use. Gideon never charges for AI.</p>
       </div>
     </div>
-    <div class="day-foot">
+    <footer class="day-foot">
       <span class="made-by phone-only"><img src="assets/icon-light.png" alt="" width="18" height="18">Built and run by Gideon</span>
-      <!-- Goes nowhere yet and sends nothing. -->
-      <a class="human" aria-disabled="true">Talk to a human</a>
-    </div>
+      <a class="human" href="support.html">Talk to a human</a>
+          <nav class="footer-links" aria-label="Footer">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+        <a href="delete-account.html">Delete your account</a>
+      </nav>
+    </footer>
   </main>
 </div>
 <script src="site.js"></script>
