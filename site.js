@@ -91,7 +91,7 @@ const ANSWERS = {
   "What is Gideon?": "Gideon is a chief of staff that lives on your iPhone and your Mac. You hand it work, it keeps track, gets it done and tells you when it needs you.",
   "How do I get it?": "It isn't out yet. The download buttons at the top say Coming soon until it is.",
   "Is my data private?": "A privacy page is coming before launch, so I won't guess at the details. In the app, a chat switched to Local stays on your phone. Nothing you do on this site is sent anywhere.",
-  "How much is it?": "There are three plans: Free, Plus and Pro. Prices aren't final yet; the Plans page has the details.",
+  "How much is it?": "There are three plans: Free, Plus and Pro, and prices aren't final yet. You plug in your own AI accounts and pay them directly; the plan is only for Gideon.",
   "Do I need a Mac?": "For work on your projects, yes: the Mac is where Gideon builds and tests things. On an iPhone alone you can chat with Gideon.",
 };
 
