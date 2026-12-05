@@ -91,7 +91,7 @@ const ANSWERS = {
   "What is Gideon?": "Gideon is a chief of staff that lives on your iPhone and your Mac. You hand it work, it keeps track, gets it done and tells you when it needs you.",
   "How do I get it?": "It isn't out yet. The download buttons at the top say Coming soon until it is.",
   "Is my data private?": "A privacy page is coming before launch, so I won't guess at the details. In the app, a chat switched to Local stays on your phone. Nothing you do on this site is sent anywhere.",
-  "How much is it?": "There are three plans: Free, Plus and Pro, and prices aren't final yet. You plug in your own AI accounts and pay them directly; the plan is only for Gideon.",
+  "How much is it?": "Two plans. Pro is a monthly plan for running Gideon yourself; its price is coming soon. Business is $999 a month, set up and run with our team, with limited spots. You plug in your own AI accounts either way.",
   "Do I need a Mac?": "No. On your iPhone alone you can chat, make projects and work on them. You only need a Mac for work that needs one, like building apps on it.",
 };
 
@@ -103,7 +103,7 @@ function setUpPlans() {
     const picked = plan.querySelector(".picked");
     pick.addEventListener("click", () => {
       plan.classList.add("chosen");
-      picked.textContent = "Thanks. This is a preview, so nothing was sent.";
+      picked.textContent = pick.dataset.thanks || "Thanks. This is a preview, so nothing was sent.";
       picked.focus();
     });
   });
