@@ -382,3 +382,12 @@ a { color: inherit; text-decoration: none; }
 .calc-row.saved span { font-weight: 600; color: var(--ink); }
 .calc-row.saved b { font-size: 30px; font-weight: 300; background: linear-gradient(90deg, #3d8fd6, #8b5fd9); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .calc-note { font-size: 13px !important; color: var(--ink-3) !important; margin-top: 10px !important; }
+
+/* Help: tips for getting more done. */
+.section-lead { margin: -6px 0 14px 4px !important; font-size: 14.5px !important; }
+.tips { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tip h3 { font-size: 15.5px; font-weight: 600; color: var(--ink); margin: 0 0 6px; }
+.tip p { font-size: 14px !important; }
+.tip b { color: var(--ink); font-weight: 600; }
+.faqs { margin-top: 0; }
+@media (max-width: 1180px) { .tips { grid-template-columns: 1fr; } }
