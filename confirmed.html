@@ -10,6 +10,15 @@
 <link rel="icon" href="assets/icon-dark.png">
 <link rel="apple-touch-icon" href="assets/icon-light.png">
 <link rel="stylesheet" href="styles.css">
+<style>
+  .pw-form { display: grid; gap: 10px; margin-top: 14px; max-width: 360px; }
+  .pw-form input { font: 400 16px var(--font); padding: 11px 14px; border-radius: 12px; border: 1px solid rgba(0,0,0,0.14); background: #fff; color: var(--ink); }
+  .pw-form button { font: 600 15px var(--font); padding: 11px 18px; border-radius: 999px; cursor: pointer; background: var(--ink-block); color: var(--on-ink); border: 0; justify-self: start; }
+  .pw-form button[disabled] { opacity: 0.5; cursor: default; }
+  .pw-msg { font-size: 14px; line-height: 1.5; color: var(--ink-2); margin-top: 10px; min-height: 1em; }
+  .pw-msg.bad { color: #b3261e; }
+  .open-app { display: inline-block; margin-top: 14px; font: 600 15px var(--font); padding: 11px 18px; border-radius: 999px; background: var(--ink-block); color: var(--on-ink); text-decoration: none; }
+</style>
 </head>
 <body>
 <div class="page sub">
@@ -20,16 +29,34 @@
     </header>
     <div class="intro">
       <h1 class="title" id="title">You're all set</h1>
-      <p id="note">Open Gideon and sign in with your email and password.</p>
-      <p><a class="human" id="open" href="gideon1://auth/confirmed">Open Gideon</a></p>
+      <p id="lead">Your email is confirmed.</p>
     </div>
   </section>
+
+  <main class="day">
+    <div class="content policy">
+      <section class="card policy-card" id="card">
+        <h2 id="card-title">What's next</h2>
+        <p id="card-text">Open Gideon and sign in with your email and password.</p>
+        <form class="pw-form" id="pw-form" hidden>
+          <input type="password" id="pw1" autocomplete="new-password" placeholder="New password" minlength="8" required>
+          <input type="password" id="pw2" autocomplete="new-password" placeholder="New password again" minlength="8" required>
+          <button type="submit" id="pw-save">Save new password</button>
+        </form>
+        <p class="pw-msg" id="pw-msg" role="status"></p>
+        <a class="open-app" id="open" href="gideon1://" hidden>Open Gideon</a>
+      </section>
+    </div>
+  </main>
 </div>
 <script>
   // Where Gideon's sign-up, reset and email-change links land after Gideon's sign-in service has checked them.
-  // The address may carry a sign-in for the account (after the #) or the reason a link failed: it's read once and
-  // taken out of the address bar and history straight away. Nothing else runs on this page.
+  // A reset link arrives with a one-time sign-in for that account after the #: it's taken out of the address bar
+  // straight away, kept only in this page, and used once to save the new password (the way MONTRA's reset page
+  // works), so a reset works from any device, including a phone. Nothing else runs on this page.
   (function () {
+    var service = 'https://fjlfxnzklhsesiifzuyq.supabase.co';
+    var publicKey = 'sb_publishable_edeAOO1Mo5E58cygxYgh3w_fc1MCY1m';
     var raw = location.hash.replace(/^#/, '') || location.search.replace(/^\?/, '');
     var params = {};
     raw.split('&').forEach(function (pair) {
@@ -37,29 +64,78 @@
       if (i > 0) params[pair.slice(0, i)] = decodeURIComponent(pair.slice(i + 1).replace(/\+/g, ' '));
     });
     if (raw) history.replaceState(null, '', location.pathname);
-    var title = document.getElementById('title');
-    var note = document.getElementById('note');
-    var open = document.getElementById('open');
+    var $ = function (id) { return document.getElementById(id); };
+    var canOpenApp = /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent);
+    function showOpen() { if (canOpenApp) $('open').hidden = false; }
+
     if (params.error || params.error_code) {
       var expired = /expired/i.test((params.error_code || '') + ' ' + (params.error_description || ''));
-      title.textContent = expired ? 'This link has expired' : 'This link didn’t work';
-      note.textContent = expired
-        ? 'Links in Gideon’s emails work once and don’t last long. Ask Gideon to send a new one: on the sign-in screen, tap Forgot password or Resend confirmation email.'
-        : 'It may have been used already. Ask Gideon to send a new one from the sign-in screen.';
+      $('title').textContent = expired ? 'This link has expired' : 'This link didn’t work';
+      $('lead').textContent = expired ? 'Links in Gideon’s emails work once and don’t last long.' : 'It may have been used already.';
+      $('card-title').textContent = 'Get a new link';
+      $('card-text').textContent = 'In Gideon, on the sign-in screen, tap Forgot password or Resend confirmation email.';
+      showOpen();
       return;
     }
-    if (params.type === 'recovery') {
-      title.textContent = 'Choose a new password';
-      note.textContent = 'Open Gideon on the device you asked from to choose your new password.';
-    } else if (params.type === 'email_change') {
-      title.textContent = 'Email confirmed';
-      note.textContent = 'Your Gideon account now uses this email.';
-    } else {
-      title.textContent = 'Email confirmed';
-      note.textContent = 'Open Gideon and sign in with your email and password.';
+
+    if (params.type === 'recovery' && params.access_token) {
+      var token = params.access_token;
+      $('title').textContent = 'Choose a new password';
+      $('lead').textContent = 'For your Gideon account.';
+      $('card-title').textContent = 'New password';
+      $('card-text').textContent = 'At least 8 characters. You’ll use it to sign in on your phone and your Mac.';
+      $('pw-form').hidden = false;
+      $('pw-form').addEventListener('submit', function (event) {
+        event.preventDefault();
+        var a = $('pw1').value, b = $('pw2').value, msg = $('pw-msg');
+        msg.className = 'pw-msg';
+        if (a.length < 8) { msg.className = 'pw-msg bad'; msg.textContent = 'Use at least 8 characters.'; return; }
+        if (a !== b) { msg.className = 'pw-msg bad'; msg.textContent = 'The two passwords don’t match.'; return; }
+        $('pw-save').disabled = true;
+        msg.textContent = 'Saving…';
+        fetch(service + '/auth/v1/user', {
+          method: 'PUT',
+          headers: { apikey: publicKey, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: a })
+        }).then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (body) { return { ok: res.ok, body: body }; });
+        }).then(function (r) {
+          if (r.ok) {
+            token = null;
+            $('pw-form').hidden = true;
+            $('title').textContent = 'Password saved';
+            $('lead').textContent = 'You’re all set.';
+            $('card-title').textContent = 'What’s next';
+            $('card-text').textContent = 'Open Gideon and sign in with your email and your new password.';
+            msg.textContent = '';
+            showOpen();
+          } else {
+            $('pw-save').disabled = false;
+            msg.className = 'pw-msg bad';
+            var why = (r.body && (r.body.msg || r.body.message || r.body.error_description)) || '';
+            msg.textContent = /expired|invalid|jwt/i.test(why)
+              ? 'This reset has expired. In Gideon, tap Forgot password again for a new link.'
+              : (why || 'That didn’t work. Try again, or ask for a new link.');
+          }
+        }).catch(function () {
+          $('pw-save').disabled = false;
+          msg.className = 'pw-msg bad';
+          msg.textContent = 'Couldn’t reach Gideon. Check your connection and try again.';
+        });
+      });
+      return;
     }
-    // Phones and Macs have the app; elsewhere there's nothing to open.
-    if (!/iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent)) open.style.display = 'none';
+
+    if (params.type === 'email_change') {
+      $('title').textContent = 'Email confirmed';
+      $('lead').textContent = 'Your Gideon account now uses this email.';
+    } else {
+      $('title').textContent = 'Email confirmed';
+      $('lead').textContent = 'Your Gideon account is ready.';
+    }
+    $('card-title').textContent = 'What’s next';
+    $('card-text').textContent = 'Open Gideon and sign in with your email and password.';
+    showOpen();
   })();
 </script>
 </body>
