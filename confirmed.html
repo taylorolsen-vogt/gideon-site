@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gideon</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/icon-dark.png">
+<link rel="apple-touch-icon" href="assets/icon-light.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page sub">
+  <section class="night" aria-label="Gideon">
+    <canvas class="stars" aria-hidden="true"></canvas>
+    <header class="top">
+      <a class="brand" href="./"><img src="assets/icon-dark.png" alt="" width="30" height="30">Gideon</a>
+    </header>
+    <div class="intro">
+      <h1 class="title" id="title">You're all set</h1>
+      <p id="note">Open Gideon and sign in with your email and password.</p>
+      <p><a class="human" id="open" href="gideon1://auth/confirmed">Open Gideon</a></p>
+    </div>
+  </section>
+</div>
+<script>
+  // Where Gideon's sign-up, reset and email-change links land after Gideon's sign-in service has checked them.
+  // The address may carry a sign-in for the account (after the #) or the reason a link failed: it's read once and
+  // taken out of the address bar and history straight away. Nothing else runs on this page.
+  (function () {
+    var raw = location.hash.replace(/^#/, '') || location.search.replace(/^\?/, '');
+    var params = {};
+    raw.split('&').forEach(function (pair) {
+      var i = pair.indexOf('=');
+      if (i > 0) params[pair.slice(0, i)] = decodeURIComponent(pair.slice(i + 1).replace(/\+/g, ' '));
+    });
+    if (raw) history.replaceState(null, '', location.pathname);
+    var title = document.getElementById('title');
+    var note = document.getElementById('note');
+    var open = document.getElementById('open');
+    if (params.error || params.error_code) {
+      var expired = /expired/i.test((params.error_code || '') + ' ' + (params.error_description || ''));
+      title.textContent = expired ? 'This link has expired' : 'This link didn’t work';
+      note.textContent = expired
+        ? 'Links in Gideon’s emails work once and don’t last long. Ask Gideon to send a new one: on the sign-in screen, tap Forgot password or Resend confirmation email.'
+        : 'It may have been used already. Ask Gideon to send a new one from the sign-in screen.';
+      return;
+    }
+    if (params.type === 'recovery') {
+      title.textContent = 'Choose a new password';
+      note.textContent = 'Open Gideon on the device you asked from to choose your new password.';
+    } else if (params.type === 'email_change') {
+      title.textContent = 'Email confirmed';
+      note.textContent = 'Your Gideon account now uses this email.';
+    } else {
+      title.textContent = 'Email confirmed';
+      note.textContent = 'Open Gideon and sign in with your email and password.';
+    }
+    // Phones and Macs have the app; elsewhere there's nothing to open.
+    if (!/iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent)) open.style.display = 'none';
+  })();
+</script>
+</body>
+</html>
