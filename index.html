@@ -40,15 +40,8 @@
   </section>
 
   <section class="day" aria-label="What it looks like">
-    <!-- The orb rests off the top-right corner, like the apps' backdrop. Sizes are capped so
-         the image is never drawn bigger than its real pixels (see styles.css). -->
-    <div class="orb" aria-hidden="true">
-      <picture>
-        <source type="image/avif" srcset="assets/orb-500.avif 500w, assets/orb-800.avif 800w, assets/orb-1200.avif 1200w, assets/orb-1600.avif 1600w" sizes="(max-width: 960px) 300px, (min-resolution: 2.5dppx) 520px, min(680px, 50vw)">
-        <source type="image/webp" srcset="assets/orb-500.webp 500w, assets/orb-800.webp 800w, assets/orb-1200.webp 1200w, assets/orb-1600.webp 1600w" sizes="(max-width: 960px) 300px, (min-resolution: 2.5dppx) 520px, min(680px, 50vw)">
-        <img src="assets/orb-1600.png" srcset="assets/orb-800.png 800w, assets/orb-1600.png 1600w" sizes="(max-width: 960px) 300px, (min-resolution: 2.5dppx) 520px, min(680px, 50vw)" alt="" width="1600" height="1600" decoding="async">
-      </picture>
-    </div>
+    <!-- The light side's sky: soft golden-hour clouds, as in the apps' light mode (sky.js). -->
+    <canvas class="sky" aria-hidden="true"></canvas>
 
     <div class="stage">
       <!-- Everything in this group is a sample of the app, not live status. -->
@@ -81,6 +74,6 @@
   </section>
 </div>
 <script src="site.js"></script>
-<script src="orb.js"></script>
+<script src="sky.js"></script>
 </body>
 </html>
