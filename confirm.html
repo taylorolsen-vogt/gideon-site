@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirming · Gideon</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/icon-dark.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page sub">
+  <section class="night" aria-label="Confirming">
+    <canvas class="stars" aria-hidden="true"></canvas>
+    <header class="top">
+      <a class="brand" href="./"><img src="assets/icon-dark.png" alt="" width="30" height="30">Gideon</a>
+    </header>
+    <div class="intro">
+      <h1 class="title" id="title">One moment…</h1>
+      <p id="note">Taking you to Gideon.</p>
+    </div>
+  </section>
+</div>
+<script>
+  // The button in Gideon's sign-up, reset and email-change emails opens this page, so every link in those emails is
+  // on gideonone.ai (mail filters distrust links that don't match the sender). It sends the person straight on to
+  // Gideon's own sign-in service, exactly where the email used to link, and the app finishes there as before.
+  // It only ever goes to that one service, so it can't be used to send anyone elsewhere; the service itself checks
+  // where it may return to. The code rides in the #fragment, so it never reaches a server log.
+  (function () {
+    var service = 'https://fjlfxnzklhsesiifzuyq.supabase.co/auth/v1/verify';
+    var types = ['signup', 'invite', 'magiclink', 'recovery', 'email_change'];
+    var hash = location.hash.replace(/^#/, '');
+    // redirect_to comes last and may itself hold ? and &, so it's everything after its name.
+    var at = hash.indexOf('redirect_to=');
+    var head = at >= 0 ? hash.slice(0, at) : hash;
+    var redirect = at >= 0 ? hash.slice(at + 'redirect_to='.length) : '';
+    var params = {};
+    head.split('&').forEach(function (pair) {
+      var i = pair.indexOf('=');
+      if (i > 0) params[pair.slice(0, i)] = decodeURIComponent(pair.slice(i + 1));
+    });
+    try { redirect = decodeURIComponent(redirect); } catch (e) {}
+    var token = params.token || '';
+    var type = params.type || '';
+    if (!/^[A-Za-z0-9_-]{10,200}$/.test(token) || types.indexOf(type) < 0) {
+      document.getElementById('title').textContent = 'This link isn’t complete';
+      document.getElementById('note').textContent = 'Open the newest email from Gideon and tap its button again, or ask Gideon to send a new one.';
+      return;
+    }
+    // Out of the address bar and history before leaving.
+    history.replaceState(null, '', location.pathname);
+    var query = 'token=' + encodeURIComponent(token) + '&type=' + encodeURIComponent(type);
+    if (redirect) query += '&redirect_to=' + encodeURIComponent(redirect);
+    location.replace(service + '?' + query);
+  })();
+</script>
+</body>
+</html>
