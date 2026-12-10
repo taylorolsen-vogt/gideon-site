@@ -137,7 +137,7 @@ function addChat() {
       <div class="eyebrow">Help</div>
       <div class="log" role="log" aria-live="polite"><div class="bubble">Hi, I'm Gideon. What can I help with?</div></div>
       <div class="chips">${Object.keys(ANSWERS).map((q) => `<button type="button">${q}</button>`).join("")}</div>
-      <div class="chat-foot"><span>Sample answers</span><a href="support.html">Talk to a human</a></div>
+      <div class="chat-foot"><span>Sample answers</span><a href="support.html" data-open-support>Talk to a human</a></div>
     </div>
     <button class="chat-btn" type="button" aria-label="Help chat" aria-expanded="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>
