@@ -113,6 +113,10 @@ a.btn { cursor: pointer; text-decoration: none; }
   background: linear-gradient(135deg, var(--glow-blue), var(--glow-purple));
   box-shadow: 0 0 10px var(--glow-purple-soft);
 }
+/* Join the beta: a quiet link under Coming soon. */
+.hero .beta-line { margin: 14px 0 0; font-size: 14px; }
+.beta-line a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.beta-line a:hover { opacity: 0.8; }
 
 /* ---------- The orb: large, mostly off the top-right corner ---------- */
 /* The image is 1600px across. Its drawn size times the screen's pixel density stays at or under that:
@@ -202,6 +206,8 @@ a.btn { cursor: pointer; text-decoration: none; }
 .day-foot { position: relative; z-index: 1; display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--ink-2); }
 .human { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 600; }
 .human::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+/* Underlined on hover, like the other footer links, so it reads as something to click. */
+.human:hover, .human:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 
 .made-by { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 500; letter-spacing: 1.6px; text-transform: uppercase; }
 .fine-print { flex-basis: 100%; margin: 0; font-size: 11px; color: var(--ink-3); }
