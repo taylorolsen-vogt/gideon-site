@@ -30,9 +30,11 @@
       <h1 class="title">Get Gideon on your Mac</h1>
       <p>Your Mac is where Gideon does the work on its own: building, fixing and running things in its own copy of your project, for you to review. It needs macOS 14 or newer.</p>
       <div class="ctas">
-        <!-- tools/publish-website.sh puts the notarized disk image next to this page. -->
-        <a class="btn btn-white" href="Gideon-for-Mac.dmg" download><i class="apple"></i><span><small>Download for</small>Mac</span></a>
+        <!-- Off until Free and Pro are enforced on the account. To turn it back on, link href="Gideon-for-Mac.dmg"
+             with the download attribute: tools/publish-website.sh then puts the notarized disk image next to this page. -->
+        <button class="btn btn-white" type="button" aria-disabled="true" aria-describedby="mac-soon"><i class="apple"></i><span><small>Download for</small>Mac</span></button>
       </div>
+      <div class="soon" id="mac-soon"><i class="soon-dot" aria-hidden="true"></i>Coming soon</div>
     </div>
     <div class="night-foot">
       <span class="made-by"><img src="assets/icon-dark.png" alt="" width="18" height="18">Built and run by Gideon</span>
