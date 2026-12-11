@@ -28,7 +28,7 @@
     <div class="intro">
       <div class="eyebrow">Plans</div>
       <h1 class="title">Pick what<br>fits.</h1>
-      <p>Run Gideon yourself with Pro, or with our team on Business. Either way it does work you'd otherwise pay someone for, and shows you what that saved.</p>
+      <p>Start free. Move to Pro once Gideon is doing real work for you, or run it with our team on Business. Every plan does work you'd otherwise pay someone for, and shows you what that saved.</p>
       <div class="soon"><i class="soon-dot" aria-hidden="true"></i>Coming soon</div>
     </div>
     <div class="night-foot">
@@ -39,15 +39,29 @@
   <main class="day">
     <canvas class="sky" aria-hidden="true"></canvas>
     <div class="content">
-      <div class="note"><span class="tag-soon">Coming soon</span> Prices aren't final yet.</div>
-      <div class="plans two">
+      <div class="note"><span class="tag-soon">Coming soon</span> Plans start when Gideon launches.</div>
+      <div class="plans">
         <div class="card plan">
-          <div class="plan-name">Pro</div>
-          <div class="price">Soon<small>a month · price set after the beta</small></div>
-          <p class="plan-for">For anyone who runs Gideon themselves.</p>
+          <div class="plan-name">Free</div>
+          <div class="price">$0<small>for as long as you like</small></div>
+          <p class="plan-for">For trying Gideon on real work.</p>
           <ul>
             <li>Plug in your own AI</li>
-            <li>Projects, tasks and one memory on your iPhone and Mac</li>
+            <li>2 projects, on your iPhone and Mac</li>
+            <li>Gideon finishes 20 tasks a month for you. Only the ones you keep count.</li>
+            <li>Chat as much as you like</li>
+            <li>Work that keeps going while you're away, free for 7 days from when you first turn it on</li>
+          </ul>
+          <button class="pick" type="button" data-thanks="Thanks. This is a preview, so nothing was sent.">I'd pick this</button>
+          <div class="picked" tabindex="-1" role="status" aria-live="polite"></div>
+        </div>
+        <div class="card plan">
+          <div class="plan-name">Pro</div>
+          <div class="price">$39.99<small>a month</small></div>
+          <p class="plan-for">For anyone who runs Gideon themselves.</p>
+          <ul>
+            <li>Everything in Free, without the limits</li>
+            <li>As many projects and tasks as you like</li>
             <li>Work that keeps going while you're away</li>
             <li>Your calendar, files and other accounts</li>
             <li>Your own savings report</li>
@@ -71,22 +85,22 @@
         </div>
       </div>
       <div class="card savings" id="savings">
-        <div class="eyebrow plain">What it saved</div>
+        <div class="eyebrow plain">Estimate your savings</div>
         <p class="savings-lead">Gideon counts every task it finished and you kept. You set how long each would have taken a person and what their time costs. It does the math.</p>
         <div class="calc">
-          <div class="calc-row"><span>Tasks finished and kept</span><b id="s-tasks">83</b></div>
+          <div class="calc-row"><span>Tasks finished and kept in a month</span><b id="s-tasks">108</b></div>
           <label class="calc-row"><span>Hours a person would take for each</span><input id="s-hours" type="number" min="0.25" max="20" step="0.25" value="1" inputmode="decimal"></label>
           <label class="calc-row"><span>What an hour of their time costs</span><span class="money"><i>$</i><input id="s-rate" type="number" min="10" max="500" step="5" value="75" inputmode="numeric"></span></label>
-          <div class="calc-row total"><span>Work done for you</span><b id="s-value">$6,225</b></div>
-          <div class="calc-row"><span>The Business plan</span><b>$999</b></div>
-          <div class="calc-row saved"><span>Saved</span><b id="s-saved">$5,226</b></div>
+          <div class="calc-row total"><span>Estimated value of the work</span><b id="s-value">$8,100</b></div>
+          <div class="calc-row"><span>The Business plan for the same period</span><b id="s-fee">$999</b></div>
+          <div class="calc-row saved" role="status"><span id="s-result">Estimated net savings</span><b id="s-saved">$7,101</b></div>
         </div>
-        <p class="calc-note">Example from Gideon's own work, Nov 12 to Dec 4: 121 tasks finished, 83 kept. Your report uses your own tasks and your own numbers.</p>
+        <p class="calc-note">This estimate uses the hours and hourly rate you enter and subtracts the plan fee for the same period. The sample count is Gideon’s own pace scaled to a month: 83 tasks kept from Nov 12 to Dec 4 (23 days) is about 108 a month.</p>
       </div>
 
       <div class="card fine">
         <div class="eyebrow plain">Bring your own AI</div>
-        <p>Gideon works with the AI accounts you already have: Claude Code, Codex, or a model that runs on your Mac. You pay them directly for what you use. Gideon never charges for AI.</p>
+        <p>Gideon works with the AI accounts you already have: Claude Code, Codex, Gemini, or a model that runs on your Mac. You pay them directly for what you use. Gideon never charges for AI.</p>
       </div>
     </div>
     <footer class="day-foot">

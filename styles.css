@@ -96,6 +96,7 @@ a { color: inherit; text-decoration: none; }
 .btn span { line-height: 1.1; }
 .btn-white { background: var(--card); color: var(--ink); }
 .btn-ghost-dark { color: var(--card); border: 1px solid var(--night-line); background: var(--night-fill); }
+a.btn { cursor: pointer; text-decoration: none; }
 
 /* Coming soon: a quiet tag with Gideon's blue-to-purple. */
 .soon {
@@ -281,6 +282,7 @@ a { color: inherit; text-decoration: none; }
 .intro h1 { font-size: clamp(32px, 3.2vw, 50px); }
 .intro p { font-size: 17px; line-height: 1.55; color: var(--white-2); margin: 22px 0 0; }
 .intro .soon { margin-top: 26px; }
+.intro .ctas { margin-top: 28px; }
 
 .orb.small { --size: 400px; top: -150px; right: -130px; opacity: 0.9; }
 
