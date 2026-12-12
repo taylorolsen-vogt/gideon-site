@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gideon for Mac · Gideon</title>
@@ -9,7 +10,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/icon-dark.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon-light.png">
-<link rel="stylesheet" href="styles.css?v=8774d50">
+<link rel="stylesheet" href="styles.css?v=52ae217">
   <!-- Cloudflare Web Analytics: counts visits, no cookies --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e3644f304ba44643b74bf14f6f2e5c23"}'></script>
 </head>
 <body>
@@ -30,11 +31,10 @@
       <h1 class="title">Get Gideon on your Mac</h1>
       <p>Your Mac is where Gideon does the work on its own: building, fixing and running things in its own copy of your project, for you to review. It needs macOS 14 or newer.</p>
       <div class="ctas">
-        <!-- Off until Free and Pro are enforced on the account. To turn it back on, make this a link to the disk image (Gideon-for-Mac.dmg)
-             with the download attribute: tools/publish-website.sh then puts the notarized disk image next to this page. -->
-        <button class="btn btn-white" type="button" aria-disabled="true" aria-describedby="mac-soon"><i class="apple"></i><span><small>Download for</small>Mac</span></button>
+        <!-- For early-access testers: nothing on the site links here yet. tools/publish-website.sh puts the notarized
+             disk image next to this page. -->
+        <a class="btn btn-white" href="Gideon-for-Mac.dmg" download><i class="apple"></i><span><small>Download for</small>Mac</span></a>
       </div>
-      <div class="soon" id="mac-soon"><i class="soon-dot" aria-hidden="true"></i>Coming soon</div>
     </div>
     <div class="night-foot">
       <span class="made-by"><img src="assets/icon-dark.png" alt="" width="18" height="18">Built and run by Gideon</span>
@@ -76,7 +76,7 @@
     </footer>
   </main>
 </div>
-<script src="site.js?v=8774d50"></script>
-<script src="support.js?v=8774d50"></script>
+<script src="site.js?v=52ae217"></script>
+<script src="support.js?v=52ae217"></script>
 </body>
 </html>

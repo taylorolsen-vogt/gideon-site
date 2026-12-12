@@ -91,7 +91,7 @@ const ANSWERS = {
   "What is Gideon?": "Gideon is a chief of staff that lives on your iPhone and your Mac. You hand it work, it keeps track, gets it done and tells you when it needs you.",
   "How do I get it?": "It isn't out yet. The download buttons at the top say Coming soon until it is.",
   "Is my data private?": "A privacy page is coming before launch, so I won't guess at the details. In the app, a chat switched to Local stays on your phone. Nothing you do on this site is sent anywhere.",
-  "How much is it?": "Three plans. Free has 2 projects and 20 finished tasks a month you keep, with unlimited chat and a 7-day try of work that keeps going while you're away. Pro is $39.99 a month for running Gideon yourself, without those limits. Business is $999 a month, set up and run with our team, with limited spots. You plug in your own AI accounts either way.",
+  "How much is it?": "Free while it's early: Gideon launches as early access on February 1, with everything included. Paid plans come later, and early users keep a discount for as long as they stay subscribed. You plug in your own AI accounts and pay them directly.",
   "Do I need a Mac?": "No. On your iPhone alone you can chat, make projects and work on them. You only need a Mac for work that needs one, like building apps on it.",
 };
 
@@ -108,15 +108,10 @@ function setUpSavings() {
     minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
     maximumFractionDigits: 2,
   });
-  const resultLabel = document.getElementById("s-result");
-  const resultAmount = document.getElementById("s-saved");
   function update() {
     const estimatedWork = tasks * Math.max(0, Number(hours.value) || 0) * Math.max(0, Number(rate.value) || 0);
     const value = Math.round(estimatedWork * 100) / 100;
     document.getElementById("s-value").textContent = money(value);
-    const net = Math.round((value - 999) * 100) / 100;
-    resultLabel.textContent = net < 0 ? "Estimated net cost" : "Estimated net savings";
-    resultAmount.textContent = money(Math.abs(net));
   }
   hours.addEventListener("input", update);
   rate.addEventListener("input", update);
@@ -129,6 +124,8 @@ function setUpPlans() {
   document.querySelectorAll(".plan").forEach((plan) => {
     const pick = plan.querySelector(".pick");
     const picked = plan.querySelector(".picked");
+    // A plan whose button opens Join the beta has nothing to thank for here.
+    if (!pick || !picked || pick.hasAttribute("data-open-beta")) return;
     pick.addEventListener("click", () => {
       plan.classList.add("chosen");
       picked.textContent = pick.dataset.thanks || "Thanks. This is a preview, so nothing was sent.";
