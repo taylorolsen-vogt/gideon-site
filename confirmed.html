@@ -10,7 +10,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/icon-dark.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon-light.png">
-<link rel="stylesheet" href="styles.css?v=52ae217">
+<link rel="stylesheet" href="styles.css?v=ef8a9bd">
 <style>
   .pw-form { display: grid; gap: 10px; margin-top: 14px; max-width: 360px; }
   .pw-form input { font: 400 16px var(--font); padding: 11px 14px; border-radius: 12px; border: 1px solid rgba(0,0,0,0.14); background: #fff; color: var(--ink); }
@@ -40,7 +40,7 @@
     <div class="content policy">
       <section class="card policy-card" id="card">
         <h2 id="card-title">What's next</h2>
-        <p id="card-text">Open Gideon and sign in with your email and password.</p>
+        <p id="card-text">Go back to Gideon on the phone or Mac where you made your account, and log in with your email and password.</p>
         <form class="pw-form" id="pw-form" hidden>
           <input type="password" id="pw1" autocomplete="new-password" placeholder="New password" minlength="8" required>
           <input type="password" id="pw2" autocomplete="new-password" placeholder="New password again" minlength="8" required>
@@ -67,16 +67,31 @@
       if (i > 0) params[pair.slice(0, i)] = decodeURIComponent(pair.slice(i + 1).replace(/\+/g, ' '));
     });
     if (raw) history.replaceState(null, '', location.pathname);
+    // What the link was for, left by confirm.html in this tab.
+    var kind = '';
+    try { kind = sessionStorage.getItem('gideon-link') || ''; sessionStorage.removeItem('gideon-link'); } catch (e) {}
     var $ = function (id) { return document.getElementById(id); };
-    var canOpenApp = /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent);
+    // Only on a phone. This page is where links asked for on the iPhone land (the Mac app's come back to the Mac), so
+    // on a computer an Open Gideon button would point at an app that may not be there or isn't the one waiting.
+    var canOpenApp = /iPhone|iPad|iPod/i.test(navigator.userAgent);
     function showOpen() { if (canOpenApp) $('open').hidden = false; }
 
     if (params.error || params.error_code) {
-      var expired = /expired/i.test((params.error_code || '') + ' ' + (params.error_description || ''));
-      $('title').textContent = expired ? 'This link has expired' : 'This link didn’t work';
-      $('lead').textContent = expired ? 'Links in Gideon’s emails work once and don’t last long.' : 'It may have been used already.';
-      $('card-title').textContent = 'Get a new link';
-      $('card-text').textContent = 'In Gideon, on the sign-in screen, tap Forgot password or Resend confirmation email.';
+      // Opening a link a second time is the usual reason, and the first time worked: say that before anything else.
+      $('title').textContent = 'This link was already used, or it’s too old';
+      if (kind === 'signup') {
+        $('lead').textContent = 'If you’ve opened it before, your email is confirmed.';
+        $('card-title').textContent = 'What’s next';
+        $('card-text').textContent = 'Log in to Gideon with your email and password. If Gideon says to confirm your email first, tap Resend confirmation email there.';
+      } else if (kind === 'recovery') {
+        $('lead').textContent = 'Links in Gideon’s emails work once and don’t last long.';
+        $('card-title').textContent = 'Get a new link';
+        $('card-text').textContent = 'If you’ve already chosen a new password, log in to Gideon with it. Otherwise, tap Forgot password? on Gideon’s log-in screen for a new link.';
+      } else {
+        $('lead').textContent = 'Links in Gideon’s emails work once and don’t last long.';
+        $('card-title').textContent = 'What’s next';
+        $('card-text').textContent = 'Try logging in to Gideon first. If that doesn’t work, tap Forgot password? or Resend confirmation email on the log-in screen for a new link.';
+      }
       showOpen();
       return;
     }
@@ -109,7 +124,7 @@
             $('title').textContent = 'Password saved';
             $('lead').textContent = 'You’re all set.';
             $('card-title').textContent = 'What’s next';
-            $('card-text').textContent = 'Open Gideon and sign in with your email and your new password.';
+            $('card-text').textContent = 'Go back to Gideon on your phone or your Mac, and log in with your email and your new password.';
             msg.textContent = '';
             showOpen();
           } else {
@@ -137,7 +152,7 @@
       $('lead').textContent = 'Your Gideon account is ready.';
     }
     $('card-title').textContent = 'What’s next';
-    $('card-text').textContent = 'Open Gideon and sign in with your email and password.';
+    $('card-text').textContent = 'Go back to Gideon on the phone or Mac where you made your account, and log in with your email and password.';
     showOpen();
   })();
 </script>

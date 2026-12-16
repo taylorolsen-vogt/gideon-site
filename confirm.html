@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/icon-dark.png" sizes="192x192" type="image/png">
-<link rel="stylesheet" href="styles.css?v=52ae217">
+<link rel="stylesheet" href="styles.css?v=ef8a9bd">
 </head>
 <body>
 <div class="page sub">
@@ -53,6 +53,8 @@
     }
     // Out of the address bar and history before leaving.
     history.replaceState(null, '', location.pathname);
+    // The sign-in service doesn't say what a link that failed was for, so the next page is told here (this tab only).
+    try { sessionStorage.setItem('gideon-link', type); } catch (e) {}
     var query = 'token=' + encodeURIComponent(token) + '&type=' + encodeURIComponent(type);
     if (redirect) query += '&redirect_to=' + encodeURIComponent(redirect);
     location.replace(service + '?' + query);
