@@ -57,16 +57,21 @@ async function load() {
   ).join("") : `<span class="muted">Nothing yet.</span>`;
 
   const health = json.health;
-  if (!health) { $("health").innerHTML = `<span class="muted">No health check yet.</span>`; }
-  else {
-    const color = (s) => s === "ok" ? "var(--green)" : s === "warning" ? "var(--orange)" : "#d64545";
-    const items = (health.items ?? []).filter((i) => i.status !== "ok");
-    const fine = (health.items ?? []).length - items.length;
-    $("health").innerHTML = `<div class="faint">Checked ${when(health.at)}</div>` +
-      (items.length ? items.map((i) => `<div class="row"><span><span class="dot" style="background:${color(i.status)}"></span>${text(i.title)}</span><span class="faint">${text(i.detail)}</span></div>`).join("")
-                    : `<div class="row"><span><span class="dot" style="background:var(--green)"></span>Everything checked is fine</span></div>`) +
-      (fine && items.length ? `<div class="faint">${fine} more checks are fine</div>` : "");
-  }
+  if (!health) { $("health").innerHTML = `<span class="muted">No health check yet. Gideon for Mac runs them.</span>`; return; }
+  const color = (s) => s === "ok" ? "var(--green)" : s === "warning" ? "var(--orange)" : "#d64545";
+  const all = health.items ?? [];
+  const problems = all.filter((i) => i.status !== "ok");
+  const fine = all.filter((i) => i.status === "ok");
+  const name = (area) => ({ works: "Working", security: "Security", data: "Data", tests: "Tests" }[area] ?? (area ? area[0].toUpperCase() + area.slice(1) : "Other"));
+  const byArea = (items) => Object.entries(items.reduce((groups, i) => ((groups[i.area] ??= []).push(i), groups), {}));
+  const stale = Date.now() - new Date(health.at).getTime() > 26 * 3600 * 1000;
+  const item = (i) => `<div class="row"><span><span class="dot" style="background:${color(i.status)}"></span>${text(i.title)}</span><span class="faint">${text(i.detail)}</span></div>`;
+  $("health").innerHTML =
+    `<div class="faint">Checked ${when(health.at)}${stale ? ` <span class="problem">· more than a day ago: is Gideon for Mac running?</span>` : ""}</div>` +
+    (problems.length
+      ? byArea(problems).map(([area, items]) => `<h2 style="margin:12px 0 2px">${text(name(area))}</h2>` + items.map(item).join("")).join("")
+      : `<div class="row"><span><span class="dot" style="background:var(--green)"></span>Everything checked is fine</span></div>`) +
+    (fine.length ? `<details style="margin-top:10px"><summary class="faint" style="cursor:pointer">${fine.length} checks are fine</summary>${fine.map(item).join("")}</details>` : "");
 }
 
 $("signin").addEventListener("submit", signIn);
