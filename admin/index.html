@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Gideon</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<style>
+  :root { --bg:#f8f8fa; --ink:#1a1c21; --text:#121419; --muted:rgba(18,20,25,.64); --faint:rgba(18,20,25,.42);
+          --line:rgba(0,0,0,.08); --accent:#5457db; --orange:#eb9433; --green:#33c775; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; }
+  main { max-width:960px; margin:0 auto; padding:28px 20px 60px; }
+  header { display:flex; align-items:center; justify-content:space-between; margin-bottom:22px; }
+  header h1 { font-weight:300; letter-spacing:.06em; text-transform:uppercase; font-size:24px; margin:0; }
+  button, input { font:inherit; }
+  .button { background:var(--ink); color:#fff; border:0; border-radius:999px; padding:9px 18px; font-weight:600; cursor:pointer; }
+  .plain { background:none; border:0; color:var(--muted); cursor:pointer; padding:4px 0; }
+  .card { background:rgba(255,255,255,.62); border-radius:18px; box-shadow:0 8px 24px rgba(0,0,0,.055); padding:14px 16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:18px; align-items:start; }
+  h2 { font-size:11px; font-weight:500; letter-spacing:.24em; text-transform:uppercase; color:var(--faint); margin:0 0 8px; }
+  h2 .count { margin-left:6px; }
+  .row { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-top:1px solid var(--line); }
+  .row:first-child { border-top:0; }
+  .muted { color:var(--muted); } .faint { color:var(--faint); font-size:12.5px; }
+  .message { padding:10px 0; border-top:1px solid var(--line); } .message:first-child { border-top:0; }
+  .message p { margin:4px 0 0; white-space:pre-wrap; }
+  .topic { font-weight:600; } .dot { display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:7px; vertical-align:1px; }
+  form { max-width:340px; margin:12vh auto 0; display:grid; gap:10px; }
+  form input { padding:11px 14px; border-radius:12px; border:1px solid var(--line); background:#fff; }
+  .problem { color:var(--orange); }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Gideon · Admin</h1>
+    <button class="plain" id="signout" hidden>Sign out</button>
+  </header>
+
+  <form id="signin" hidden>
+    <p class="muted">Sign in with your Gideon account. Only an owner's account can see this page.</p>
+    <input type="email" name="email" placeholder="Email" autocomplete="username" required>
+    <input type="password" name="password" placeholder="Password" autocomplete="current-password" required>
+    <button class="button" type="submit">Sign in</button>
+    <p class="problem" id="signin-problem"></p>
+  </form>
+
+  <div id="admin" hidden>
+    <p class="problem" id="problem"></p>
+    <div class="grid">
+      <section><h2>People<span class="count" id="people-count"></span></h2><div class="card" id="people"></div></section>
+      <section><h2>Beta requests and messages<span class="count" id="messages-count"></span></h2><div class="card" id="messages"></div></section>
+      <section><h2>Gideon's health</h2><div class="card" id="health"></div></section>
+      <section><h2>Purchases</h2><div class="card"><span class="muted">Pro isn't on yet. Purchases show here once it is.</span></div></section>
+    </div>
+  </div>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>
