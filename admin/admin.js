@@ -83,11 +83,6 @@ async function load() {
     }).join("") : `<span class="muted">Nothing yet.</span>`;
   }
 
-  $("projects").innerHTML = (json.projects ?? []).map((p) =>
-    `<div class="row"><span>${text(p.name)}<div class="faint">${p.now ? `Now: ${text(p.now)}` : p.steps ? "Every step is done" : "No plan yet"}</div></span>
-     <span class="faint" style="text-align:right;white-space:nowrap">${p.steps ? `${p.done} of ${p.steps} steps` : ""}<br>${p.waiting ? `<span class="problem">${p.waiting} waiting on you</span>` : p.working ? "Gideon's on it" : "Paused"}</span></div>`
-  ).join("") || `<span class="muted">No active projects.</span>`;
-
   const health = json.health;
   if (!health) { $("health").innerHTML = `<span class="muted">No health check yet. Gideon for Mac runs them.</span>`; return; }
   const color = (s) => s === "ok" ? "var(--green)" : s === "warning" ? "var(--orange)" : "#d64545";
