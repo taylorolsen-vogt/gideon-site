@@ -7,44 +7,54 @@
 <title>Admin · Gideon</title>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <style>
-  :root { --bg:#f8f8fa; --ink:#1a1c21; --text:#121419; --muted:rgba(18,20,25,.64); --faint:rgba(18,20,25,.42);
-          --line:rgba(0,0,0,.08); --accent:#5457db; --orange:#eb9433; --green:#33c775; }
+  :root { --bg:#f8f8fa; --ink:#1a1c21; --text:#121419; --muted:rgba(18,20,25,.64); --faint:rgba(18,20,25,.5);
+          --line:rgba(0,0,0,.08); --accent:#5457db; --orange:#b8660f; --dot:#eb9433; --green:#33c775; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; }
-  main { max-width:960px; margin:0 auto; padding:28px 20px 60px; }
-  header { display:flex; align-items:center; justify-content:space-between; margin-bottom:22px; }
-  header h1 { font-weight:300; letter-spacing:.06em; text-transform:uppercase; font-size:24px; margin:0; }
-  button, input { font:inherit; }
-  .button { background:var(--ink); color:#fff; border:0; border-radius:999px; padding:9px 18px; font-weight:600; cursor:pointer; }
+  main { max-width:1120px; margin:0 auto; padding:0 24px 48px; }
+  header { display:flex; align-items:center; gap:28px; height:68px; }
+  header h1 { font-weight:300; letter-spacing:.06em; text-transform:uppercase; font-size:19px; margin:0; white-space:nowrap; }
+  nav { display:flex; gap:24px; margin-right:auto; }
+  nav button { background:none; border:0; padding:8px 0 6px; font:inherit; color:var(--muted); cursor:pointer; border-bottom:2px solid transparent; }
+  nav button[aria-selected="true"] { color:var(--ink); font-weight:600; border-color:var(--ink); }
+  nav .n { margin-left:6px; padding:1px 7px; border-radius:999px; background:var(--dot); color:#fff; font-size:11.5px; font-weight:600; } nav .n:empty { display:none; }
+  button, input, textarea { font:inherit; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .button { background:var(--ink); color:#fff; border:0; border-radius:999px; padding:8px 16px; font-weight:600; cursor:pointer; } .button:disabled { opacity:.5; }
   .plain { background:none; border:0; color:var(--muted); cursor:pointer; padding:4px 0; }
-  .card { background:rgba(255,255,255,.62); border-radius:18px; box-shadow:0 8px 24px rgba(0,0,0,.055); padding:14px 16px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:18px; align-items:start; }
-  h2 { font-size:11px; font-weight:500; letter-spacing:.24em; text-transform:uppercase; color:var(--faint); margin:0 0 8px; }
-  h2 .count { margin-left:6px; }
-  .row { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-top:1px solid var(--line); }
-  .row:first-child { border-top:0; }
-  .muted { color:var(--muted); } .faint { color:var(--faint); font-size:12.5px; }
-  .message { padding:10px 0; border-top:1px solid var(--line); } .message:first-child { border-top:0; }
-  .message p { margin:4px 0 0; white-space:pre-wrap; }
-  .topic { font-weight:600; } .dot { display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:7px; vertical-align:1px; }
-  form { max-width:340px; margin:12vh auto 0; display:grid; gap:10px; }
-  form input { padding:11px 14px; border-radius:12px; border:1px solid var(--line); background:#fff; }
-  .problem { color:var(--orange); }
-  section { margin-bottom:22px; }
-  .stat { font-size:26px; font-weight:300; } .stat + div { color:var(--muted); font-size:12.5px; }
-  #summary { grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); margin-bottom:22px; }
-  details.person { border-top:1px solid var(--line); } details.person:first-child { border-top:0; }
-  details.person summary { display:flex; justify-content:space-between; gap:12px; padding:10px 0; cursor:pointer; list-style:none; }
-  details.person summary::-webkit-details-marker { display:none; }
-  @media (max-width:560px) { details.person summary { display:block; } details.person summary .faint { display:block; margin:2px 0 0 14px; } }
-  .steps { display:grid; gap:3px; padding:0 0 12px 14px; } .open { color:var(--muted); }
-  details.talk summary { display:flex; justify-content:space-between; gap:12px; cursor:pointer; list-style:none; }
-  details.talk summary::-webkit-details-marker { display:none; } details.talk summary > .faint { white-space:nowrap; }
-  .peek { display:block; color:var(--muted); margin-left:14px; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow-wrap:anywhere; }
-  details.talk[open] .peek { display:none; }
-  .said { margin:8px 0; padding:9px 12px; border-radius:14px; background:rgba(0,0,0,.035); overflow-wrap:anywhere; } .said.us { background:var(--ink); color:#fff; margin-left:26px; } .said.us .faint { color:rgba(255,255,255,.6); }
-  textarea { width:100%; font:inherit; padding:9px 12px; border-radius:12px; border:1px solid var(--line); background:#fff; min-height:74px; margin:8px 0 6px; }
-  .small { padding:6px 13px; font-size:13px; } .actions { display:flex; gap:12px; align-items:center; margin-top:6px; }
+  .card { background:#fff; border-radius:18px; box-shadow:0 8px 24px rgba(0,0,0,.055); overflow:hidden; }
+  .muted { color:var(--muted); } .faint { color:var(--faint); font-size:12.5px; } .problem { color:var(--orange); } .empty { padding:56px 24px; text-align:center; color:var(--muted); }
+  .dot { display:inline-block; flex:none; width:8px; height:8px; border-radius:50%; }
+  form.signin { max-width:340px; margin:14vh auto 0; display:grid; gap:10px; } form.signin input { padding:11px 14px; border-radius:12px; border:1px solid var(--line); background:#fff; }
+
+  /* Inbox: who wrote on the left, the conversation on the right */
+  .mail { display:grid; grid-template-columns:340px 1fr; height:calc(100vh - 116px); min-height:440px; }
+  .list { border-right:1px solid var(--line); overflow-y:auto; }
+  .list button { display:grid; grid-template-columns:8px 1fr auto; column-gap:10px; width:100%; text-align:left; background:none; border:0; border-bottom:1px solid var(--line); padding:13px 16px; cursor:pointer; align-items:baseline; }
+  .list button[aria-current="true"] { background:rgba(84,87,219,.08); } .list b { font-weight:600; } .list .done b { font-weight:400; }
+  .list .peek { grid-column:2 / 4; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .talk { display:flex; flex-direction:column; min-width:0; min-height:0; } .talk .top { display:flex; justify-content:space-between; gap:14px; align-items:center; padding:14px 22px; border-bottom:1px solid var(--line); }
+  .talk .said { flex:1; overflow-y:auto; padding:18px 22px; display:flex; flex-direction:column; gap:12px; }
+  .bubble { max-width:78%; align-self:flex-start; } .bubble p { margin:0 0 3px; padding:10px 14px; border-radius:16px; background:rgba(0,0,0,.05); white-space:pre-wrap; overflow-wrap:anywhere; }
+  .bubble.us { align-self:flex-end; text-align:right; } .bubble.us p { background:var(--ink); color:#fff; text-align:left; }
+  .write { border-top:1px solid var(--line); padding:12px 22px 14px; } .write textarea { display:block; width:100%; min-height:76px; resize:vertical; border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:9px; }
+  .write .row { display:flex; align-items:center; gap:14px; } .back { display:none; }
+
+  /* People: one line each, how far they got as a bar */
+  .sum { margin:0 0 12px 2px; color:var(--muted); }
+  .people > * { display:grid; grid-template-columns:minmax(180px,1.5fr) minmax(170px,1.3fr) minmax(130px,1fr) 100px; gap:18px; align-items:center; padding:14px 20px; border-bottom:1px solid var(--line); }
+  .people > *:last-child { border-bottom:0; } .people .head { padding:10px 20px; font-size:12px; color:var(--faint); }
+  .who { overflow-wrap:anywhere; } .who .dot { margin-right:9px; } .bar { display:flex; gap:3px; margin-bottom:5px; } .bar i { flex:1; height:5px; border-radius:3px; background:rgba(0,0,0,.1); } .bar i.on { background:var(--green); }
+  .people .right { text-align:right; }
+
+  .health { padding:6px 20px 14px; } .health .row { display:grid; grid-template-columns:8px 1fr; gap:4px 11px; padding:12px 0; border-bottom:1px solid var(--line); align-items:baseline; } .health .row .faint { grid-column:2; }
+  .health summary { cursor:pointer; padding:14px 0 4px; color:var(--muted); }
+
+  @media (max-width:760px) {
+    main { padding:0 16px 40px; } header { flex-wrap:wrap; height:auto; padding:14px 0 10px; gap:6px 20px; } header h1 { margin-right:auto; } nav { order:3; width:100%; }
+    .mail { grid-template-columns:1fr; height:calc(100dvh - 150px); } .list { border-right:0; } .mail.open .list, .mail:not(.open) .talk { display:none; } .back { display:inline; margin-right:12px; }
+    .people .head { display:none; } .people > * { grid-template-columns:1fr auto; gap:8px 12px; } .people .setup, .people .uses { grid-column:1 / 3; } .people .when { grid-row:1; grid-column:2; }
+  }
   [hidden] { display:none !important; }
 </style>
 </head>
@@ -52,30 +62,29 @@
 <main>
   <header>
     <h1>Gideon · Admin</h1>
+    <nav id="tabs" role="tablist" hidden>
+      <button role="tab" data-tab="inbox">Inbox<span class="n" id="n-inbox"></span></button>
+      <button role="tab" data-tab="people">People</button>
+      <button role="tab" data-tab="health">Health<span class="n" id="n-health"></span></button>
+    </nav>
     <button class="plain" id="signout" hidden>Sign out</button>
   </header>
 
-  <form id="signin" hidden>
+  <form id="signin" class="signin" hidden>
     <p class="muted">Sign in with your Gideon account. Only an owner's account can see this page.</p>
-    <input type="email" name="email" placeholder="Email" autocomplete="username" required>
-    <input type="password" name="password" placeholder="Password" autocomplete="current-password" required>
+    <input type="email" name="email" placeholder="Email" aria-label="Email" autocomplete="username" required>
+    <input type="password" name="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
     <button class="button" type="submit">Sign in</button>
     <p class="problem" id="signin-problem"></p>
   </form>
 
   <div id="admin" hidden>
     <p class="problem" id="problem"></p>
-    <div class="grid" id="summary"></div>
-    <section><h2>People<span class="count" id="people-count"></span></h2><div class="card" id="people"></div></section>
-    <div class="grid">
-      <section><h2>Inbox<span class="count" id="messages-count"></span></h2><div class="card" id="messages"></div></section>
-      <div>
-        <section><h2>Gideon's health</h2><div class="card" id="health"></div></section>
-        <section><h2>Purchases</h2><div class="card"><span class="muted">Pro isn't on yet. Purchases show here once it is.</span></div></section>
-      </div>
-    </div>
+    <section id="inbox"><div class="card empty" id="nothing" hidden>Nothing yet. What people send from the website shows up here.</div><div class="card mail" id="mail"><div class="list" id="list"></div><div class="talk" id="talk"></div></div></section>
+    <section id="people" hidden><p class="sum" id="sum"></p><div class="card people" id="rows"></div></section>
+    <section id="health" hidden><div class="card health" id="checks"></div></section>
   </div>
 </main>
-<script src="admin.js?v=6aeea9a"></script>
+<script src="admin.js?v=ad4debe"></script>
 </body>
 </html>

@@ -13,7 +13,7 @@ const when = (iso) => {
 const text = (value) => { const span = document.createElement("span"); span.textContent = value ?? ""; return span.innerHTML; };
 
 function show(signedIn) {
-  $("signin").hidden = signedIn; $("admin").hidden = !signedIn; $("signout").hidden = !signedIn;
+  $("signin").hidden = signedIn; $("admin").hidden = !signedIn; $("signout").hidden = !signedIn; $("tabs").hidden = !signedIn;
 }
 
 async function signIn(event) {
@@ -43,83 +43,106 @@ async function load() {
   if (!res.ok) { $("problem").textContent = res.status === 403 ? "This account isn't an owner." : `Couldn't load: ${json.error ?? res.status}`; return; }
   $("problem").textContent = "";
 
-  const people = json.people ?? [], messages = json.messages ?? [], waiting = messages.filter((m) => m.status !== "answered");
-  const states = { active: ["Active", "var(--green)"], "setting up": ["Setting up", "var(--accent)"], new: ["New", "var(--accent)"], quiet: ["Gone quiet", "var(--orange)"] };
-  const stat = (n, label) => `<div class="card"><div class="stat">${n}</div><div>${label}</div></div>`;
-  $("summary").innerHTML = stat(json.total ?? people.length, "signed up") + stat(people.filter((p) => p.last_active && Date.now() - new Date(p.last_active) < 7 * 86400e3).length, "used it this week") +
-    stat(people.filter((p) => p.stuck_at).length, "not finished setting up") + stat(waiting.length, waiting.length === 1 ? "message to answer" : "messages to answer");
-
-  // Opened rows stay open when the page refreshes itself.
-  const open = new Set([...document.querySelectorAll("details.person[open]")].map((d) => d.dataset.email));
-  $("people-count").textContent = people.length;
-  $("people").innerHTML = people.length ? people.map((p) => {
-    const [label, color] = states[p.state] ?? [p.state, "var(--faint)"];
-    const facts = [p.mac && `Mac: ${p.mac}`, p.ai && `AI: ${p.ai}`, `${p.projects} project${p.projects === 1 ? "" : "s"}`, `${p.finished} task${p.finished === 1 ? "" : "s"} finished by Gideon`,
-      p.failed > 0 && `${p.failed} failed repl${p.failed === 1 ? "y or run" : "ies or runs"} in two weeks`, `Joined ${when(p.joined)}`].filter(Boolean);
-    return `<details class="person" data-email="${text(p.email).replaceAll('"', "&quot;")}" ${open.has(p.email) ? "open" : ""}><summary><span><span class="dot" style="background:${color}"></span>${text(p.email)}</span>
-      <span class="faint">${label}${p.stuck_at ? ` · next: ${text(p.stuck_at)}` : ""}${p.last_active ? ` · ${when(p.last_active)}` : ""}</span></summary>
-      <div class="steps">${p.steps.map((s) => `<div class="${s.done ? "" : "open"}">${s.done ? "✓" : "○"} ${text(s.title)}</div>`).join("")}
-      <div class="faint">${facts.map(text).join(" · ")}</div></div></details>`;
-  }).join("") : `<span class="muted">Nobody has signed up yet.</span>`;
-
-  // Not while an answer is being written: a refresh would throw the words away.
-  if (![...document.querySelectorAll("#messages textarea")].some((t) => t.value.trim())) {
-    $("messages-count").textContent = waiting.length || "";
-    // Newest activity first, whatever still needs an answer above the rest.
-    const latest = (m) => new Date(m.replies?.at(-1)?.created_at ?? m.created_at).getTime();
-    const byLatest = (list) => [...list].sort((a, b) => latest(b) - latest(a));
-    const where = { website: "Website", app: "App", email: "Email" };
-    const opened = new Set([...document.querySelectorAll("details.talk[open]")].map((d) => d.dataset.id));
-    const said = (from, at, words, us) => `<div class="said ${us ? "us" : ""}"><div class="faint">${text(from)} · ${when(at)}</div><p>${text(words)}</p></div>`;
-    $("messages").innerHTML = messages.length ? [...byLatest(waiting), ...byLatest(messages.filter((m) => m.status === "answered"))].map((m) => {
-      const done = m.status === "answered", replies = m.replies ?? [], last = replies.at(-1);
-      return `<details class="talk message" data-id="${text(m.id)}" ${opened.has(m.id) ? "open" : ""}><summary>
-        <span><span class="dot" style="background:${done ? "var(--line)" : "var(--orange)"}"></span><b>${text(m.name)}</b> <span class="faint">${text(m.topic ?? "Message")} · ${where[m.source] ?? "Website"}</span>
-        <span class="peek">${last?.from_us ? "You: " : ""}${text((last?.body ?? m.message).split("\n")[0])}</span></span><span class="faint">${when(last?.created_at ?? m.created_at)}</span></summary>
-       <div class="faint">${text(m.email)}${m.sent_from ? ` · ${text(m.sent_from)}` : ""}</div>
-       ${said(m.name, m.created_at, m.message, false)}${replies.map((r) => said(r.from_us ? "You" : m.name, r.created_at, r.body, r.from_us)).join("")}
-       <textarea aria-label="Your answer" placeholder="Write an answer…"></textarea>
-       <div class="actions"><button class="button small" data-do="reply">Send by email</button><button class="plain" data-do="${done ? "new" : "answered"}">${done ? "Needs an answer" : "Mark answered"}</button><span class="problem"></span></div></details>`;
-    }).join("") : `<span class="muted">Nothing yet.</span>`;
-  }
-
-  const health = json.health;
-  if (!health) { $("health").innerHTML = `<span class="muted">No health check yet. Gideon for Mac runs them.</span>`; return; }
-  const color = (s) => s === "ok" ? "var(--green)" : s === "warning" ? "var(--orange)" : "#d64545";
-  const all = health.items ?? [];
-  const problems = all.filter((i) => i.status !== "ok");
-  const fine = all.filter((i) => i.status === "ok");
-  const name = (area) => ({ works: "Working", security: "Security", data: "Data", tests: "Tests" }[area] ?? (area ? area[0].toUpperCase() + area.slice(1) : "Other"));
-  const byArea = (items) => Object.entries(items.reduce((groups, i) => ((groups[i.area] ??= []).push(i), groups), {}));
-  const stale = Date.now() - new Date(health.at).getTime() > 26 * 3600 * 1000;
-  const item = (i) => `<div class="row"><span><span class="dot" style="background:${color(i.status)}"></span>${text(i.title)}</span><span class="faint">${text(i.detail)}</span></div>`;
-  $("health").innerHTML =
-    `<div class="faint">Checked ${when(health.at)}${stale ? ` <span class="problem">· more than a day ago: is Gideon for Mac running?</span>` : ""}</div>` +
-    (problems.length
-      ? byArea(problems).map(([area, items]) => `<h2 style="margin:12px 0 2px">${text(name(area))}</h2>` + items.map(item).join("")).join("")
-      : `<div class="row"><span><span class="dot" style="background:var(--green)"></span>Everything checked is fine</span></div>`) +
-    (fine.length ? `<details style="margin-top:10px"><summary class="faint" style="cursor:pointer">${fine.length} check${fine.length === 1 ? " is" : "s are"} fine</summary>${fine.map(item).join("")}</details>` : "");
+  data = json;
+  drawInbox(); drawPeople(); drawHealth();
 }
 
+let data = {}, openId = null;
+const drafts = {}; // what's being written, by conversation, so a refresh or another tab never loses it
+const latest = (m) => m.replies?.at(-1)?.created_at ?? m.created_at;
+const answered = (m) => m.status === "answered";
+
+function drawInbox() {
+  const all = [...(data.messages ?? [])].sort((a, b) => answered(a) - answered(b) || new Date(latest(b)) - new Date(latest(a)));
+  $("n-inbox").textContent = all.filter((m) => !answered(m)).length || "";
+  $("mail").hidden = !all.length; $("nothing").hidden = all.length > 0;
+  if (!all.length) return;
+  const wide = matchMedia("(min-width: 761px)").matches;
+  if (!all.some((m) => m.id === openId)) openId = wide ? all[0].id : null;
+  $("list").innerHTML = all.map((m) => {
+    const last = m.replies?.at(-1);
+    return `<button data-id="${text(m.id)}" class="${answered(m) ? "done" : ""}" aria-current="${m.id === openId}"><span class="dot" style="background:${answered(m) ? "transparent" : "var(--dot)"}"></span><b>${text(m.name)}</b>
+      <span class="faint">${when(latest(m))}</span><span class="peek">${last?.from_us ? "You: " : ""}${text((last?.body ?? m.message).split("\n")[0])}</span></button>`;
+  }).join("");
+  drawTalk(all.find((m) => m.id === openId));
+}
+
+function drawTalk(m) {
+  $("mail").classList.toggle("open", !!m);
+  if (!m) { $("talk").innerHTML = ""; $("talk").dataset.seen = ""; return; }
+  // Redrawn only when something in it changed, so a refresh never moves the cursor or the scroll.
+  const seen = `${m.id}|${m.status}|${m.replies?.length ?? 0}`;
+  if ($("talk").dataset.seen === seen) return;
+  $("talk").dataset.seen = seen;
+  const where = { website: "website", app: "app", email: "email" }[m.source] ?? "website";
+  const bubble = (at, words, us) => `<div class="bubble ${us ? "us" : ""}"><p>${text(words)}</p><span class="faint">${us ? "You · " : ""}${when(at)}</span></div>`;
+  $("talk").innerHTML = `<div class="top"><div><button class="plain back" data-do="back">‹ Inbox</button><b>${text(m.name)}</b> <span class="faint">${text(m.email)}</span>
+      <div class="faint">${text(m.topic ?? "Message")} · from the ${where}${m.sent_from ? ` · ${text(m.sent_from)}` : ""}</div></div>
+      <button class="plain" data-do="${answered(m) ? "new" : "answered"}">${answered(m) ? "Needs an answer" : "Mark answered"}</button></div>
+    <div class="said">${bubble(m.created_at, m.message, false)}${(m.replies ?? []).map((r) => bubble(r.created_at, r.body, r.from_us)).join("")}</div>
+    <div class="write"><textarea aria-label="Your answer" placeholder="Answer ${text(m.name)}…"></textarea><div class="row"><button class="button" data-do="reply">Send by email</button><span class="problem" id="talk-problem"></span></div></div>`;
+  $("talk").querySelector("textarea").value = drafts[m.id] ?? "";
+  const said = $("talk").querySelector(".said"); said.scrollTop = said.scrollHeight;
+}
+
+function drawPeople() {
+  const people = data.people ?? [], week = (p) => p.last_active && Date.now() - new Date(p.last_active) < 7 * 86400e3;
+  const colors = { active: "var(--green)", "setting up": "var(--accent)", new: "var(--accent)", quiet: "var(--dot)" };
+  if (!people.length) { $("sum").textContent = ""; $("rows").innerHTML = `<div class="empty" style="display:block">Nobody has signed up yet.</div>`; return; }
+  $("sum").textContent = `${data.total ?? people.length} signed up · ${people.filter(week).length} used it this week · ${people.filter((p) => p.stuck_at).length} not finished setting up`;
+  $("rows").innerHTML = `<div class="head"><span>Person</span><span>Setup</span><span>Uses it with</span><span class="right">Last active</span></div>` + people.map((p) => {
+    const done = p.steps.filter((s) => s.done).length;
+    const uses = [p.mac, p.ai].filter(Boolean).map(text).join("<br>") || "Nothing connected";
+    return `<div><span class="who"><span class="dot" style="background:${colors[p.state] ?? "var(--faint)"}"></span>${text(p.email)}<br><span class="faint" style="margin-left:17px">${p.projects} project${p.projects === 1 ? "" : "s"} · ${p.finished} finished${p.failed ? ` · <span class="problem">${p.failed} failed</span>` : ""}</span></span>
+      <span class="setup" title="${text(p.steps.map((s) => `${s.done ? "✓" : "○"} ${s.title}`).join("\n")).replaceAll('"', "&quot;")}"><span class="bar" role="img" aria-label="${done} of ${p.steps.length} setup steps done">${p.steps.map((s) => `<i class="${s.done ? "on" : ""}"></i>`).join("")}</span><span class="faint">${p.stuck_at ? `Next: ${text(p.stuck_at)}` : "All set up"}</span></span>
+      <span class="uses faint">${uses}</span><span class="when right faint">${p.last_active ? when(p.last_active) : "Never"}</span></div>`;
+  }).join("");
+}
+
+function drawHealth() {
+  const health = data.health, items = health?.items ?? [], problems = items.filter((i) => i.status !== "ok"), fine = items.filter((i) => i.status === "ok");
+  $("n-health").textContent = problems.length || "";
+  if (!health) { $("checks").innerHTML = `<div class="empty">No health check yet. Gideon for Mac runs them.</div>`; return; }
+  const stale = Date.now() - new Date(health.at).getTime() > 26 * 3600 * 1000;
+  const color = (s) => s === "ok" ? "var(--green)" : s === "warning" ? "var(--dot)" : "#d64545";
+  const row = (i) => `<div class="row"><span class="dot" style="background:${color(i.status)}"></span><span>${text(i.title)}</span>${i.detail ? `<span class="faint">${text(i.detail)}</span>` : ""}</div>`;
+  const wasOpen = $("checks").querySelector("details")?.open;
+  $("checks").innerHTML = (problems.length ? problems.map(row).join("") : `<div class="row"><span class="dot" style="background:var(--green)"></span><span>Everything checked is fine</span></div>`) +
+    (fine.length ? `<details ${wasOpen ? "open" : ""}><summary>${fine.length} check${fine.length === 1 ? " is" : "s are"} fine</summary>${fine.map(row).join("")}</details>` : "") +
+    `<div class="faint" style="padding-top:12px">Checked ${when(health.at)}${stale ? ` <span class="problem">· more than a day ago: is Gideon for Mac running?</span>` : ""}</div>`;
+}
+
+function showTab(name) {
+  const tab = ["inbox", "people", "health"].includes(name) ? name : "inbox";
+  for (const b of $("tabs").children) { const on = b.dataset.tab === tab; b.setAttribute("aria-selected", String(on)); $(b.dataset.tab).hidden = !on; }
+  if (location.hash.slice(1) !== tab) history.replaceState(null, "", `#${tab}`);
+}
+$("tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) showTab(b.dataset.tab); });
+window.addEventListener("hashchange", () => showTab(location.hash.slice(1)));
+
+$("list").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { openId = b.dataset.id; drawInbox(); } });
+$("talk").addEventListener("input", (e) => { if (e.target.matches("textarea")) drafts[openId] = e.target.value; });
 // Answering a message, or marking one.
-$("messages").addEventListener("click", async (event) => {
-  const what = event.target.dataset?.do, box = event.target.closest(".message");
-  if (!what || !box) return;
-  const field = box.querySelector("textarea"), problem = box.querySelector(".problem");
-  event.target.disabled = true; problem.textContent = "";
+$("talk").addEventListener("click", async (event) => {
+  const button = event.target, what = button.dataset?.do, id = openId;
+  if (!what) return;
+  if (what === "back") { openId = null; drawInbox(); return; }
+  button.disabled = true; $("talk-problem").textContent = "";
   const res = await fetch(`${backend}/functions/v1/admin`, {
     method: "POST", headers: { apikey: publishableKey, Authorization: `Bearer ${sessionStorage.getItem(tokenKey)}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ action: what, id: box.dataset.id, text: field?.value }),
+    body: JSON.stringify({ action: what, id, text: drafts[id] }),
   }).catch(() => null);
-  const json = await res?.json().catch(() => ({})) ?? {};
-  event.target.disabled = false;
-  if (!res?.ok) { problem.textContent = json.error ?? "That didn't go through. Try again."; return; }
-  if (field) field.value = "";
+  const answer = await res?.json().catch(() => ({})) ?? {};
+  button.disabled = false;
+  if (!res?.ok) { $("talk-problem").textContent = answer.error ?? "That didn't go through. Try again."; return; }
+  if (what === "reply") delete drafts[id];
+  $("talk").dataset.seen = "";
   await load();
-  if (json.note) $("problem").textContent = json.note;
+  if (answer.note) $("problem").textContent = answer.note;
 });
 
 $("signin").addEventListener("submit", signIn);
 $("signout").addEventListener("click", () => { sessionStorage.removeItem(tokenKey); show(false); });
 load();
 setInterval(() => { if (sessionStorage.getItem(tokenKey)) load(); }, 60000);
+showTab(location.hash.slice(1));
