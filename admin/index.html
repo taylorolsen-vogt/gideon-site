@@ -30,6 +30,21 @@
   form { max-width:340px; margin:12vh auto 0; display:grid; gap:10px; }
   form input { padding:11px 14px; border-radius:12px; border:1px solid var(--line); background:#fff; }
   .problem { color:var(--orange); }
+  section { margin-bottom:22px; }
+  .stat { font-size:26px; font-weight:300; } .stat + div { color:var(--muted); font-size:12.5px; }
+  #summary { grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); margin-bottom:22px; }
+  details.person { border-top:1px solid var(--line); } details.person:first-child { border-top:0; }
+  details.person summary { display:flex; justify-content:space-between; gap:12px; padding:10px 0; cursor:pointer; list-style:none; }
+  details.person summary::-webkit-details-marker { display:none; }
+  @media (max-width:560px) { details.person summary { display:block; } details.person summary .faint { display:block; margin:2px 0 0 14px; } }
+  .steps { display:grid; gap:3px; padding:0 0 12px 14px; } .open { color:var(--muted); }
+  details.talk summary { display:flex; justify-content:space-between; gap:12px; cursor:pointer; list-style:none; }
+  details.talk summary::-webkit-details-marker { display:none; } details.talk summary > .faint { white-space:nowrap; }
+  .peek { display:block; color:var(--muted); margin-left:14px; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow-wrap:anywhere; }
+  details.talk[open] .peek { display:none; }
+  .said { margin:8px 0; padding:9px 12px; border-radius:14px; background:rgba(0,0,0,.035); overflow-wrap:anywhere; } .said.us { background:var(--ink); color:#fff; margin-left:26px; } .said.us .faint { color:rgba(255,255,255,.6); }
+  textarea { width:100%; font:inherit; padding:9px 12px; border-radius:12px; border:1px solid var(--line); background:#fff; min-height:74px; margin:8px 0 6px; }
+  .small { padding:6px 13px; font-size:13px; } .actions { display:flex; gap:12px; align-items:center; margin-top:6px; }
   [hidden] { display:none !important; }
 </style>
 </head>
@@ -50,14 +65,18 @@
 
   <div id="admin" hidden>
     <p class="problem" id="problem"></p>
+    <div class="grid" id="summary"></div>
+    <section><h2>People<span class="count" id="people-count"></span></h2><div class="card" id="people"></div></section>
     <div class="grid">
-      <section><h2>People<span class="count" id="people-count"></span></h2><div class="card" id="people"></div></section>
-      <section><h2>Beta requests and messages<span class="count" id="messages-count"></span></h2><div class="card" id="messages"></div></section>
-      <section><h2>Gideon's health</h2><div class="card" id="health"></div></section>
-      <section><h2>Purchases</h2><div class="card"><span class="muted">Pro isn't on yet. Purchases show here once it is.</span></div></section>
+      <section><h2>Inbox<span class="count" id="messages-count"></span></h2><div class="card" id="messages"></div></section>
+      <div>
+        <section><h2>Your projects</h2><div class="card" id="projects"></div></section>
+        <section><h2>Gideon's health</h2><div class="card" id="health"></div></section>
+        <section><h2>Purchases</h2><div class="card"><span class="muted">Pro isn't on yet. Purchases show here once it is.</span></div></section>
+      </div>
     </div>
   </div>
 </main>
-<script src="admin.js?v=a8d0ab8"></script>
+<script src="admin.js?v=d2c3c82"></script>
 </body>
 </html>

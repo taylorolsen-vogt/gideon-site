@@ -89,10 +89,10 @@ function setUpCard() {
 // Sample answers only. They make no promises about dates, sign-in, privacy or pricing.
 const ANSWERS = {
   "What is Gideon?": "Gideon is a chief of staff that lives on your iPhone and your Mac. You hand it work, it keeps track, gets it done and tells you when it needs you.",
-  "How do I get it?": "It isn't out yet. The download buttons at the top say Coming soon until it is.",
-  "Is my data private?": "A privacy page is coming before launch, so I won't guess at the details. In the app, a chat switched to Local stays on your phone. Nothing you do on this site is sent anywhere.",
-  "How much is it?": "Free while it's early: Gideon launches as early access on February 1, with everything included. Paid plans come later, and early users keep a discount for as long as they stay subscribed. You plug in your own AI accounts and pay them directly.",
-  "Do I need a Mac?": "No. On your iPhone alone you can chat, make projects and work on them. You only need a Mac for work that needs one, like building apps on it.",
+  "How do I get it?": "For Mac, use Download for Mac at the top. The iPhone app is in beta: use Join the beta and we'll send you an invite.",
+  "Is my data private?": "The privacy page, linked at the bottom, says what Gideon keeps and where. In the app, a chat switched to Local stays on your phone. Nothing you do on this site is sent anywhere.",
+  "How much is it?": "Free while it's early: every feature is included. A Pro plan comes later, and early users keep a discount for as long as they stay subscribed. The AI is yours: a plan you already pay for, or a free model that runs on your device.",
+  "Do I need a Mac?": "No. On your iPhone alone you can chat, make projects and work on them. You only need a Mac for work that needs one, like building apps on it. Only have a Mac? That works too.",
 };
 
 // ---------- Plans: the savings example ----------
