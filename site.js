@@ -188,3 +188,26 @@ document.addEventListener("DOMContentLoaded", () => {
   setUpSavings();
   addChat();
 });
+
+// ---------- Gideon for Mac ----------
+// "Download for Mac" on another page means it: the download starts by itself here, and the page says so and shows what
+// to do next. The button stays, for when a browser doesn't let it start.
+(function startDownload() {
+  const button = document.querySelector("a[download]"), title = document.getElementById("mac-title"), lead = document.getElementById("mac-lead");
+  if (!button || !title || !lead) return;
+  const say = () => {
+    title.innerHTML = "Your download<br>has started";
+    lead.textContent = "Look in your Downloads folder for Gideon-for-Mac, open it, and follow the three steps here. Nothing there? Use the button to download it again.";
+    const small = button.querySelector("small"); if (small) small.textContent = "Download again";
+  };
+  button.addEventListener("click", say);
+  if (new URLSearchParams(location.search).has("download")) {
+    // Once: going back to this page, or reloading it, doesn't download it again.
+    history.replaceState(null, "", location.pathname);
+    if (/iPhone|iPad|Android/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform))) {
+      lead.textContent = "This one is for your Mac. Open gideonone.ai there and choose Download for Mac.";
+      return;
+    }
+    setTimeout(() => button.click(), 400);
+  }
+})();
