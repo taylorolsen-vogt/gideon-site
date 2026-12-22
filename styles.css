@@ -445,3 +445,7 @@ a.pick { text-align: center; text-decoration: none; }
 }
 .support-send:disabled { opacity: 0.6; }
 button.human { border: 0; background: none; padding: 0; font: inherit; font-weight: 600; cursor: pointer; }
+
+/* The quiet line under a download button. */
+.intro p.terms-line { font-size: 13px; margin-top: 16px; color: var(--white-3); }
+.intro p.terms-line a { color: var(--white-2); text-decoration: underline; text-underline-offset: 2px; }

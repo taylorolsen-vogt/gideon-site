@@ -108,9 +108,8 @@ function buildBetaForm() {
       <label>Email <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
       <label>What you'd use <select name="devices" required>
           <option value="">Choose one</option>
-          <option>Both, Mac and iPhone</option>
-          <option>Just my Mac</option>
-          <option>Just my iPhone</option>
+          <option>iPhone only</option>
+          <option>iPhone and Mac</option>
         </select>
       </label>
       <label>What would you hand Gideon first? <textarea name="use" rows="3" maxlength="3500" required></textarea></label>
