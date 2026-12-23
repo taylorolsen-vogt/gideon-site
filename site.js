@@ -201,7 +201,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const gate = document.getElementById("mac-invite-gate");
   const endpoint = "https://fjlfxnzklhsesiifzuyq.supabase.co/functions/v1/beta-download";
 
-  // Allow sharing a pre-filled invite link like gideonone.ai/mac.html?code=AARON-BETA
+  // Allow sharing a pre-filled invite link like gideonone.ai/mac.html?code=YOUR-CODE
   if (codeInput && gate) {
     const paramCode = new URLSearchParams(location.search).get("code");
     if (paramCode) {
