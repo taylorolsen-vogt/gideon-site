@@ -49,22 +49,36 @@ async function load() {
 
 let data = {}, openId = null;
 const drafts = {}; // what's being written, by conversation, so a refresh or another tab never loses it
+const seenKey = "gideon.admin.seen";
+const seen = (() => { try { return JSON.parse(localStorage.getItem(seenKey) || "{}"); } catch { return {}; } })();
+const saveSeen = () => { try { localStorage.setItem(seenKey, JSON.stringify(seen)); } catch {} };
 const latest = (m) => m.replies?.at(-1)?.created_at ?? m.created_at;
 const answered = (m) => m.status === "answered";
+const unread = (m) => !answered(m) && seen[m.id] !== latest(m);
+function markSeen(m) {
+  if (!m) return;
+  const stamp = latest(m);
+  if (seen[m.id] === stamp) return;
+  seen[m.id] = stamp;
+  saveSeen();
+}
 
 function drawInbox() {
   const all = [...(data.messages ?? [])].sort((a, b) => answered(a) - answered(b) || new Date(latest(b)) - new Date(latest(a)));
-  $("n-inbox").textContent = all.filter((m) => !answered(m)).length || "";
+  $("n-inbox").textContent = all.filter(unread).length || "";
   $("mail").hidden = !all.length; $("nothing").hidden = all.length > 0;
   if (!all.length) return;
   const wide = matchMedia("(min-width: 761px)").matches;
   if (!all.some((m) => m.id === openId)) openId = wide ? all[0].id : null;
+  const current = all.find((m) => m.id === openId);
+  if (current) markSeen(current);
+  $("n-inbox").textContent = all.filter(unread).length || "";
   $("list").innerHTML = all.map((m) => {
     const last = m.replies?.at(-1);
-    return `<button data-id="${text(m.id)}" class="${answered(m) ? "done" : ""}" aria-current="${m.id === openId}"><span class="dot" style="background:${answered(m) ? "transparent" : "var(--dot)"}"></span><b>${text(m.name)}</b>
+    return `<button data-id="${text(m.id)}" class="${answered(m) ? "done" : ""}" aria-current="${m.id === openId}"><span class="dot" style="background:${unread(m) ? "var(--dot)" : "transparent"}"></span><b>${text(m.name)}</b>
       <span class="faint">${when(latest(m))}</span><span class="peek">${last?.from_us ? "You: " : ""}${text((last?.body ?? m.message).split("\n")[0])}</span></button>`;
   }).join("");
-  drawTalk(all.find((m) => m.id === openId));
+  drawTalk(current);
 }
 
 function drawTalk(m) {
@@ -120,7 +134,13 @@ function showTab(name) {
 $("tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) showTab(b.dataset.tab); });
 window.addEventListener("hashchange", () => showTab(location.hash.slice(1)));
 
-$("list").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { openId = b.dataset.id; drawInbox(); } });
+$("list").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  openId = b.dataset.id;
+  markSeen((data.messages ?? []).find((m) => m.id === openId));
+  drawInbox();
+});
 $("talk").addEventListener("input", (e) => { if (e.target.matches("textarea")) drafts[openId] = e.target.value; });
 // Answering a message, or marking one.
 $("talk").addEventListener("click", async (event) => {
@@ -136,6 +156,7 @@ $("talk").addEventListener("click", async (event) => {
   button.disabled = false;
   if (!res?.ok) { $("talk-problem").textContent = answer.error ?? "That didn't go through. Try again."; return; }
   if (what === "reply") delete drafts[id];
+  if (what === "new") { delete seen[id]; saveSeen(); }
   $("talk").dataset.seen = "";
   await load();
   if (answer.note) $("problem").textContent = answer.note;
