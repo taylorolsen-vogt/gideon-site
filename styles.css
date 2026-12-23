@@ -453,3 +453,22 @@ button.human { border: 0; background: none; padding: 0; font: inherit; font-weig
 /* The quiet line under a download button. */
 .intro p.terms-line { font-size: 13px; margin-top: 16px; color: var(--white-3); }
 .intro p.terms-line a { color: var(--white-2); text-decoration: underline; text-underline-offset: 2px; }
+
+/* Invite-code download gate on mac.html while Gideon for Mac is in private beta. */
+.beta-gate { margin-top: 22px; max-width: 440px; }
+.beta-gate summary {
+  display: inline-block; cursor: pointer; font-size: 14px; font-weight: 600;
+  color: var(--white-2); text-decoration: underline; text-underline-offset: 3px;
+}
+.beta-gate-body {
+  margin-top: 14px; padding: 18px; border-radius: 16px;
+  border: 1px solid var(--night-line); background: var(--night-fill);
+}
+.beta-code-label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--white-2); }
+.beta-code-label input {
+  width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 10px;
+  border: 1px solid var(--night-line); background: rgba(255,255,255,0.08); color: #fff;
+  font: 600 15px var(--font); letter-spacing: 0.8px; text-transform: uppercase;
+}
+.beta-gate-body .agree { margin-top: 14px; }
+.beta-gate-body .ctas { margin-top: 16px; }

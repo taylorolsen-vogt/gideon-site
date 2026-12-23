@@ -190,22 +190,70 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // ---------- Gideon for Mac ----------
-// Nothing downloads before the box is ticked. Then one click starts it, and the page says so and what to do next.
+// Invite-code download gate (private beta) and direct download (once public).
+// Nothing downloads before the Terms box is ticked (and invite code verified when in beta).
 (function startDownload() {
   const button = document.getElementById("mac-download"), agree = document.getElementById("mac-agree");
   const title = document.getElementById("mac-title"), lead = document.getElementById("mac-lead");
   if (!button || !agree || !title || !lead) return;
-  if (/iPhone|iPad|Android/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform))) {
-    lead.textContent = "This one is for your Mac. Open gideonone.ai there and choose Download for Mac.";
+  const codeInput = document.getElementById("mac-code");
+  const status = document.getElementById("mac-code-status");
+  const gate = document.getElementById("mac-invite-gate");
+  const endpoint = "https://fjlfxnzklhsesiifzuyq.supabase.co/functions/v1/beta-download";
+
+  // Allow sharing a pre-filled invite link like gideonone.ai/mac.html?code=AARON-BETA
+  if (codeInput && gate) {
+    const paramCode = new URLSearchParams(location.search).get("code");
+    if (paramCode) {
+      codeInput.value = paramCode.trim();
+      gate.open = true;
+    }
   }
-  const follow = () => { button.disabled = !agree.checked; };
+  if (/iPhone|iPad|Android/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform))) {
+    lead.textContent = "This one is for your Mac. Open gideonone.ai/mac on your Mac to download it.";
+  }
+
+  let busy = false;
+  const follow = () => {
+    const hasCode = !codeInput || codeInput.value.trim().length >= 4;
+    button.disabled = busy || !agree.checked || !hasCode;
+  };
   agree.addEventListener("change", follow);
+  if (codeInput) codeInput.addEventListener("input", follow);
   window.addEventListener("pageshow", follow);  // a browser going back may bring the tick with it
   follow();
-  button.addEventListener("click", () => {
-    if (!agree.checked) return;
+
+  button.addEventListener("click", async () => {
+    if (!agree.checked || busy) return;
+    let fileUrl = button.dataset.file || "";
+    if (!fileUrl && codeInput) {
+      busy = true; follow();
+      if (status) status.textContent = "Checking your invite code…";
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code: codeInput.value.trim(), agreed: true }),
+          signal: AbortSignal.timeout(15_000),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.url) {
+          if (status) status.textContent = data.error || "That invite code didn't work. Check it and try again.";
+          busy = false; follow();
+          return;
+        }
+        fileUrl = data.url;
+        if (status) status.textContent = data.version ? `Verified (build ${data.version}). Starting download…` : "Verified. Starting download…";
+      } catch {
+        if (status) status.textContent = "Couldn't check your invite code right now. Try again in a minute.";
+        busy = false; follow();
+        return;
+      }
+      busy = false; follow();
+    }
+    if (!fileUrl) return;
     const link = document.createElement("a");
-    link.href = button.dataset.file; link.download = "";
+    link.href = fileUrl; link.download = "";
     document.body.append(link); link.click(); link.remove();
     title.innerHTML = "Your download<br>has started";
     lead.textContent = "Look in your Downloads folder for Gideon-for-Mac, open it, and follow the three steps here. Nothing there? Use the button to download it again.";
