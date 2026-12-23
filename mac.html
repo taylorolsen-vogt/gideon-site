@@ -10,7 +10,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/icon-dark.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon-light.png">
-<link rel="stylesheet" href="styles.css?v=1ceefdb">
+<link rel="stylesheet" href="styles.css?v=f6a1376">
   <!-- Cloudflare Web Analytics: counts visits, no cookies --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e3644f304ba44643b74bf14f6f2e5c23"}'></script>
 </head>
 <body>
@@ -29,12 +29,13 @@
     <div class="intro">
       <div class="eyebrow">Gideon for Mac</div>
       <h1 class="title" id="mac-title">Get Gideon on your Mac</h1>
-      <p id="mac-lead" role="status">Your Mac is where Gideon does the work on its own: building, fixing and running things in its own copy of your project, for you to review. It needs macOS 14 or newer.</p>
+      <p id="mac-lead" role="status">Your Mac is where Gideon does the work on its own: building, fixing and running things on a separate branch of your Git project. It needs macOS 14 or newer.</p>
+      <label class="agree"><input type="checkbox" id="mac-agree"><span>I'm 18 or older, and I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms of Use</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
       <div class="ctas">
-        <!-- tools/publish-website.sh puts the notarized disk image next to this page. -->
-        <a class="btn btn-white" href="Gideon-for-Mac.dmg" download><i class="apple"></i><span><small>Download for</small>Mac</span></a>
+        <!-- tools/publish-website.sh puts the notarized disk image next to this page. The app asks for the same agreement. -->
+        <button class="btn btn-white" id="mac-download" type="button" data-file="Gideon-for-Mac.dmg" disabled><i class="apple"></i><span><small>Download for</small>Mac</span></button>
       </div>
-      <p class="terms-line">Gideon is in beta, so expect some bugs. By downloading, you agree to the <a href="terms.html">Terms</a>.</p>
+      <p class="terms-line">Gideon is in beta, so expect some bugs.</p>
     </div>
     <div class="night-foot">
       <span class="made-by"><img src="assets/icon-dark.png" alt="" width="18" height="18">Built and run by Gideon</span>
@@ -58,7 +59,8 @@
         <li class="card step">
           <span class="num">3</span>
           <h2>Give it something to do</h2>
-          <p>Add a project folder, then hand Gideon a task, or let it keep a project moving. It uses the AI plan you already pay for, like ChatGPT, Claude or Gemini, or a free model that runs on your Mac, so nothing is billed per use.</p>
+          <p>Add a project folder, then hand Gideon a task, or let it keep a project moving. It uses the AI plan you already pay for, like ChatGPT, Claude or Gemini, or a free model that runs on your Mac. You can also connect an API key with usage billed by your provider.</p>
+          <p>Want to approve each change first? Before starting work, open the project’s Details on your Mac and turn off automatic merging. Turn on “Publish separately” to keep changes local until you publish.</p>
         </li>
       </ol>
       <p class="plans-later">Stuck on a step? See <a href="help.html">Help</a>, or talk to a human below.</p>
@@ -74,7 +76,7 @@
     </footer>
   </main>
 </div>
-<script src="site.js?v=1ceefdb"></script>
-<script src="support.js?v=1ceefdb"></script>
+<script src="site.js?v=f6a1376"></script>
+<script src="support.js?v=f6a1376"></script>
 </body>
 </html>
