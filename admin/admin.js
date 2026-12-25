@@ -10,11 +10,7 @@ const when = (iso) => {
   for (const [size, name] of units) if (seconds >= size) { const n = Math.floor(seconds / size); return `${n} ${name}${n > 1 ? "s" : ""} ago`; }
   return "just now";
 };
-const text = (value) => {
-  const span = document.createElement("span");
-  span.textContent = value ?? "";
-  return span.innerHTML.replaceAll('"', "&quot;").replaceAll("'", "&#39;");
-};
+const text = (value) => { const span = document.createElement("span"); span.textContent = value ?? ""; return span.innerHTML; };
 
 function show(signedIn) {
   $("signin").hidden = signedIn; $("admin").hidden = !signedIn; $("signout").hidden = !signedIn; $("tabs").hidden = !signedIn;

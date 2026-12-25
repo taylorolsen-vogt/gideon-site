@@ -89,14 +89,14 @@ function setUpCard() {
 // Sample answers only. They make no promises about dates, sign-in, privacy or pricing.
 const ANSWERS = {
   "What is Gideon?": "Gideon is a chief of staff that lives on your iPhone and your Mac. You hand it work, it keeps track, gets it done and tells you when it needs you.",
-  "How do I get it?": "For Mac, use Download for Mac at the top. The iPhone app is in beta: use Join the beta and we'll send you an invite.",
+  "How do I get it?": "Both Gideon for Mac and Gideon for iPhone are in invite-only beta right now. Use Join the beta at the top and we'll send you an invite when a spot opens.",
   "Is my data private?": "The privacy page, linked at the bottom, says what Gideon keeps and where. In the app, a chat switched to Local stays on your phone. Nothing you do on this site is sent anywhere.",
   "How much is it?": "Free while it's early: every feature is included. A Pro plan comes later, and early users keep a discount for as long as they stay subscribed. The AI is yours: a plan you already pay for, or a free model that runs on your device.",
   "Do I need a Mac?": "No. On your iPhone alone you can chat, make projects and work on them. You only need a Mac for work that needs one, like building apps on it. Only have a Mac? That works too.",
 };
 
 // ---------- Plans: the savings example ----------
-// Tasks kept x hours each x hourly rate, minus the Business plan. Runs on the page only.
+// Tasks kept x hours each x hourly rate. Runs on the page only.
 function setUpSavings() {
   const box = document.getElementById("savings");
   if (!box) return;

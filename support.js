@@ -171,6 +171,7 @@ function buildBetaForm() {
       <label>What you'd use <select name="devices" required>
           <option value="">Choose one</option>
           <option>iPhone only</option>
+          <option>Mac only</option>
           <option>iPhone and Mac</option>
         </select>
       </label>
