@@ -48,10 +48,10 @@ async function load() {
   $("problem").textContent = "";
 
   data = json;
-  drawInbox(); drawPeople(); drawHealth();
+  drawInbox(); drawPeople(); drawHealth(); drawNightly();
 }
 
-let data = {}, openId = null;
+let data = {}, openId = null, selectedNightlyId = null;
 const drafts = {}; // what's being written, by conversation, so a refresh or another tab never loses it
 const seenKey = "gideon.admin.seen";
 const seen = (() => { try { return JSON.parse(localStorage.getItem(seenKey) || "{}"); } catch { return {}; } })();
@@ -130,8 +130,43 @@ function drawHealth() {
     `<div class="faint" style="padding-top:12px">Checked ${when(health.at)}${stale ? ` <span class="problem">· more than a day ago: is Gideon for Mac running?</span>` : ""}</div>`;
 }
 
+function drawNightly() {
+  const reports = data.nightly ?? [];
+  const latest = reports[0];
+  $("n-nightly").textContent = latest && latest.status !== "ok" ? "!" : "";
+  if (!reports.length) {
+    $("nightly-card").innerHTML = `<div class="empty">No nightly lifecycle report yet. Run <code>tools/nightly-lifecycle-test.sh</code> or wait for tonight's run.</div>`;
+    return;
+  }
+  if (!reports.some((r) => r.id === selectedNightlyId)) selectedNightlyId = reports[0].id;
+  const current = reports.find((r) => r.id === selectedNightlyId) ?? reports[0];
+  const color = (s) => s === "ok" ? "var(--green)" : s === "warning" ? "var(--dot)" : "#d64545";
+  const options = reports.map((r) => {
+    const label = `${r.title}${r.score !== null ? ` (${r.score}% automated)` : ""} · ${when(r.at)}`;
+    return `<option value="${text(r.id)}" ${r.id === current.id ? "selected" : ""}>${text(label)}</option>`;
+  }).join("");
+  $("nightly-card").innerHTML =
+    `<div class="nightly-bar">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span class="dot" style="background:${color(current.status)}"></span>
+        <select id="nightly-pick" aria-label="Select nightly report">${options}</select>
+        <span class="faint">${when(current.at)}</span>
+      </div>
+      <button class="button" id="nightly-copy" type="button">Copy plain text</button>
+    </div>
+    <pre class="nightly-pre" id="nightly-pre">${text(current.text || "(Empty report)")}</pre>`;
+  $("nightly-pick").addEventListener("change", (e) => { selectedNightlyId = e.target.value; drawNightly(); });
+  $("nightly-copy").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(current.text || "");
+      $("nightly-copy").textContent = "Copied";
+      setTimeout(() => { if ($("nightly-copy")) $("nightly-copy").textContent = "Copy plain text"; }, 1800);
+    } catch {}
+  });
+}
+
 function showTab(name) {
-  const tab = ["inbox", "people", "health"].includes(name) ? name : "inbox";
+  const tab = ["inbox", "people", "health", "nightly"].includes(name) ? name : "inbox";
   for (const b of $("tabs").children) { const on = b.dataset.tab === tab; b.setAttribute("aria-selected", String(on)); $(b.dataset.tab).hidden = !on; }
   if (location.hash.slice(1) !== tab) history.replaceState(null, "", `#${tab}`);
 }

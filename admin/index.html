@@ -49,6 +49,9 @@
 
   .health { padding:6px 20px 14px; } .health .row { display:grid; grid-template-columns:8px 1fr; gap:4px 11px; padding:12px 0; border-bottom:1px solid var(--line); align-items:baseline; } .health .row .faint { grid-column:2; }
   .health summary { cursor:pointer; padding:14px 0 4px; color:var(--muted); }
+  .nightly-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 20px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  .nightly-bar select { font:inherit; padding:6px 10px; border-radius:10px; border:1px solid var(--line); background:#fff; color:var(--text); }
+  .nightly-pre { margin:0; padding:18px 20px; font:12.5px/1.55 ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; white-space:pre-wrap; overflow-wrap:anywhere; color:var(--text); background:#fff; }
 
   @media (max-width:760px) {
     main { padding:0 16px 40px; } header { flex-wrap:wrap; height:auto; padding:14px 0 10px; gap:6px 20px; } header h1 { margin-right:auto; } nav { order:3; width:100%; }
@@ -66,6 +69,7 @@
       <button role="tab" data-tab="inbox">Inbox<span class="n" id="n-inbox"></span></button>
       <button role="tab" data-tab="people">People</button>
       <button role="tab" data-tab="health">Health<span class="n" id="n-health"></span></button>
+      <button role="tab" data-tab="nightly">Nightly<span class="n" id="n-nightly"></span></button>
     </nav>
     <button class="plain" id="signout" hidden>Sign out</button>
   </header>
@@ -83,8 +87,9 @@
     <section id="inbox"><div class="card empty" id="nothing" hidden>Nothing yet. What people send from the website shows up here.</div><div class="card mail" id="mail"><div class="list" id="list"></div><div class="talk" id="talk"></div></div></section>
     <section id="people" hidden><p class="sum" id="sum"></p><div class="card people" id="rows"></div></section>
     <section id="health" hidden><div class="card health" id="checks"></div></section>
+    <section id="nightly" hidden><div class="card" id="nightly-card"></div></section>
   </div>
 </main>
-<script src="admin.js?v=5afef49d"></script>
+<script src="admin.js?v=785aa6de"></script>
 </body>
 </html>
