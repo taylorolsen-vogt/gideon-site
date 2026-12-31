@@ -176,7 +176,7 @@ function buildBetaForm() {
         </select>
       </label>
       <label>What would you hand Gideon first? <textarea name="use" rows="3" maxlength="3500" required></textarea></label>
-      <p class="support-note">A person reads every request. We'll email you when there's a spot in the beta.</p>
+      <p class="support-note">We're inviting original testers to help shape Gideon. A person reads every request. We'll email you when there's a spot in the beta.</p>
       <div class="turnstile-box"></div>
       <button class="support-send" type="submit">Ask to join</button>
     </form>

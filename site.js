@@ -89,7 +89,7 @@ function setUpCard() {
 // Sample answers only. They make no promises about dates, sign-in, privacy or pricing.
 const ANSWERS = {
   "What is Gideon?": "Gideon is a chief of staff that lives on your iPhone and your Mac. You hand it work, it keeps track, gets it done and tells you when it needs you.",
-  "How do I get it?": "For Mac, use Download for Mac at the top. Gideon for iPhone is in invite-only beta right now: use Join the beta and we'll send you an invite when a spot opens.",
+  "How do I get it?": "Request an invite at gideonone.ai/#beta for Mac, iPhone or both. Have a Mac code? Enter it at gideonone.ai/mac.html.",
   "Is my data private?": "The privacy page, linked at the bottom, says what Gideon keeps and where. In the app, a chat switched to Local stays on your phone. Nothing you do on this site is sent anywhere.",
   "How much is it?": "Free while it's early: every feature is included. A Pro plan comes later, and early users keep a discount for as long as they stay subscribed. The AI is yours: a plan you already pay for, or a free model that runs on your device.",
   "Do I need a Mac?": "No. On your iPhone alone you can chat, make projects and work on them. You only need a Mac for work that needs one, like building apps on it. Only have a Mac? That works too.",
@@ -190,7 +190,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // ---------- Gideon for Mac ----------
-// Invite-code download gate (private beta) and direct download (once public).
+// Private beta downloads require a verified code.
 // Nothing downloads before the Terms box is ticked (and invite code verified when in beta).
 (function startDownload() {
   const button = document.getElementById("mac-download"), agree = document.getElementById("mac-agree");
@@ -202,12 +202,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const endpoint = "https://fjlfxnzklhsesiifzuyq.supabase.co/functions/v1/beta-download";
 
   // Allow sharing a pre-filled invite link like gideonone.ai/mac.html?code=YOUR-CODE
-  if (codeInput && gate) {
-    const paramCode = new URLSearchParams(location.search).get("code");
-    if (paramCode) {
-      codeInput.value = paramCode.trim();
-      gate.open = true;
-    }
+  if (!codeInput || !gate) return;
+  const paramCode = new URLSearchParams(location.search).get("code");
+  if (paramCode) {
+    codeInput.value = paramCode.trim();
+    gate.open = true;
   }
   if (/iPhone|iPad|Android/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform))) {
     lead.textContent = "This one is for your Mac. Open gideonone.ai/mac on your Mac to download it.";
@@ -215,42 +214,40 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let busy = false;
   const follow = () => {
-    const hasCode = !codeInput || codeInput.value.trim().length >= 4;
+    const hasCode = codeInput.value.trim().length >= 4;
     button.disabled = busy || !agree.checked || !hasCode;
   };
   agree.addEventListener("change", follow);
-  if (codeInput) codeInput.addEventListener("input", follow);
+  codeInput.addEventListener("input", follow);
   window.addEventListener("pageshow", follow);  // a browser going back may bring the tick with it
   follow();
 
   button.addEventListener("click", async () => {
-    if (!agree.checked || busy) return;
-    let fileUrl = button.dataset.file || "";
-    if (!fileUrl && codeInput) {
-      busy = true; follow();
-      if (status) status.textContent = "Checking your invite code…";
-      try {
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ code: codeInput.value.trim(), agreed: true }),
-          signal: AbortSignal.timeout(15_000),
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.url) {
-          if (status) status.textContent = data.error || "That invite code didn't work. Check it and try again.";
-          busy = false; follow();
-          return;
-        }
-        fileUrl = data.url;
-        if (status) status.textContent = data.version ? `Verified (build ${data.version}). Starting download…` : "Verified. Starting download…";
-      } catch {
-        if (status) status.textContent = "Couldn't check your invite code right now. Try again in a minute.";
+    if (!agree.checked || busy || codeInput.value.trim().length < 4) return;
+    let fileUrl;
+    busy = true; follow();
+    if (status) status.textContent = "Checking your invite code…";
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: codeInput.value.trim(), agreed: true }),
+        signal: AbortSignal.timeout(15_000),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.url) {
+        if (status) status.textContent = data.error || "That invite code didn't work. Check it and try again.";
         busy = false; follow();
         return;
       }
+      fileUrl = data.url;
+      if (status) status.textContent = data.version ? `Verified (build ${data.version}). Starting download…` : "Verified. Starting download…";
+    } catch {
+      if (status) status.textContent = "Couldn't check your invite code right now. Try again in a minute.";
       busy = false; follow();
+      return;
     }
+    busy = false; follow();
     if (!fileUrl) return;
     const link = document.createElement("a");
     link.href = fileUrl; link.download = "";
