@@ -215,6 +215,8 @@ a.btn { cursor: pointer; text-decoration: none; }
 
 .made-by { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 500; letter-spacing: 1.6px; text-transform: uppercase; }
 .fine-print { flex-basis: 100%; margin: 0; font-size: 11px; color: var(--ink-3); }
+.fine-print a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.fine-print a:hover { color: var(--ink); }
 .made-by img { width: 18px; height: 18px; border-radius: 5px; }
 .day .made-by { color: var(--ink-3); }
 .phone-only { display: none !important; }
